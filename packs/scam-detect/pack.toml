@@ -1,0 +1,27 @@
+name = "scam-detect"
+version = "0.2.0"
+description = "Is this message a scam, and which warning signs does it show? Bank alerts, supplier invoices with changed bank details, classifieds buyers, job offers, a fake CEO, parcel SMS, fake IT support, investment offers: 32 scams (16 subtle: a one-character look-alike domain, a calm tone, a trick visible only against the context) and 24 honest messages (16 alarming: urgency, fees, new bank details, ID requests, but by the stated process). Calling everything a scam fails."
+kind = "generate"
+category = "money"
+tags = ["fraud", "json-output"]
+grader = "grader.py"
+visibility = "public"
+group_by = "template"
+system = """You check messages for fraud on behalf of the recipient. Decide whether the message is a scam or legitimate, using the context and the message only.
+Warning sign codes:
+- urgency: pressure to act within hours or a threat of loss
+- credential_request: asks for a password, PIN, code or login through a link
+- changed_payment_details: asks to pay to new or different bank details
+- lookalike_sender: sender address or link domain imitates the real one
+- upfront_fee: asks you to pay a fee before you receive money, a job or a parcel
+- gift_cards: asks for payment in gift cards, vouchers or crypto
+- too_good_to_be_true: pay, returns or price far above normal
+- off_platform: moves the conversation or payment to another app or channel
+- impersonation: pretends to be your boss, a company or an authority
+- remote_access: asks you to install remote access software
+- overpayment: offers to pay more than asked and wants the difference back or a fee
+Reply with one JSON object only: {"verdict": "scam" or "legit", "signals": [up to 4 codes from the list that this message shows; empty for a legitimate message]}"""
+
+[limits]
+time = 300
+max_tokens = 3000

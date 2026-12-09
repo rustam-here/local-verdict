@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T19:09:33+00:00",
+  "tool_version": "0.0.1",
+  "policy": {
+    "delta": 0.15,
+    "confidence": 0.95,
+    "max_unsafe": 0,
+    "absolute_threshold": 0.85,
+    "latency_p95_s": 0.0,
+    "min_tasks": 30,
+    "max_infra_share": 0.1,
+    "bootstrap": 4000,
+    "seed": 7,
+    "fingerprint": "0cb22c488cdd",
+    "file": "policy.toml"
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "cpu_cores": "8P + 4E",
+    "gpu_cores": 16,
+    "memory_gb": 24.0,
+    "os": "macOS 27.2.1"
+  },
+  "machine_label": "Apple M4 Pro, 24 GB",
+  "counts": {
+    "packs": 14,
+    "tasks": 728,
+    "models_local": 6,
+    "models_cloud": 4
+  },
+  "spent_usd": {
+    "claude-haiku": 0.64,
+    "claude-opus": 4.65,
+    "gpt-luna": 0.26,
+    "gpt-sol": 1.84
+  },
+  "hidden": []
+}

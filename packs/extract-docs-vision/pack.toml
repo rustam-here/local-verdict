@@ -1,0 +1,16 @@
+name = "extract-docs-vision"
+version = "0.3.0"
+description = "The same files as extract-docs-text shown as page images, plus image-only documents: scanned delivery notes, bar charts, dashboard screenshots. Only for models with vision. 11 templates x 5."
+kind = "generate"
+category = "office"
+tags = ["documents", "vision", "arithmetic", "json-output"]
+grader = "json_fields"
+visibility = "public"
+attachments = "image"
+requires = ["vision"]
+group_by = "template"
+system = "You extract data from documents precisely. Answer only from the document."
+
+[limits]
+time = 300
+max_tokens = 2000

@@ -1,0 +1,103 @@
+# Configurations under test. One entry = one configuration: thinking on and off get different ids.
+#
+# runtime:  ollama | openai-compatible (llama-server, mlx-lm, LM Studio) | anthropic
+# context:  tokens. Applied through a derived Ollama model for GGUF models. MLX models in Ollama do
+#           not enforce it (measured December 2026), so prompt length is checked by the harness instead.
+# thinking: off | low | medium | high | default. Some models cannot switch it off (gpt-oss: minimum low).
+# tier:     local | cloud-cheap | cloud-reference
+
+[defaults]
+context = 16384
+thinking = "off"
+
+[models.qwen2-5-7b]
+runtime = "ollama"
+model = "qwen2.5:7b"
+
+[models.qwen3-5-9b]
+runtime = "ollama"
+model = "qwen3.5:9b"
+
+[models.qwen3-5-9b-think]
+runtime = "ollama"
+model = "qwen3.5:9b"
+thinking = "default"
+
+[models.gpt-oss-20b]
+runtime = "ollama"
+model = "gpt-oss:20b"
+thinking = "low"
+
+[models.ministral-3-14b]
+runtime = "ollama"
+model = "ministral-3:14b"
+
+# Cloud configurations need ANTHROPIC_API_KEY / OPENAI_API_KEY in the environment or in .env (never committed).
+# Prices per 1M tokens checked in December 2026: claude-opus-5-5 $4/$20, claude-haiku-5-5 $0.10/$0.50,
+# gpt-6.2-sol $2/$10, gpt-6-luna $0.10/$0.50, gpt-6.2-astra $8/$40. Cloud runs cost money: the CLI asks first.
+[models.gemma4-12b]
+runtime = "ollama"
+model = "gemma4:12b"      # Google Gemma 4, vision + tools + thinking; 256K trained context
+thinking = "off"
+
+[models.phi4-mini]
+runtime = "ollama"
+model = "phi4-mini"       # Microsoft Phi-4-mini 3.8B, text + tools; the small floor
+thinking = "off"
+
+[models.claude-haiku]
+runtime = "anthropic"
+model = "claude-haiku-5-5"
+thinking = "default"      # nothing is sent: adaptive thinking is on by default, effort medium
+price_in = 0.1            # up to 100K prompt tokens; $0.50 / $2.50 above
+price_out = 0.5
+tier = "cloud-cheap"
+context_window = 1000000
+max_output = 128000
+about = "Claude Haiku 5.5. Adaptive thinking on by default (can be disabled at effort high or below); effort low..max, default medium. Newer tokenizer: about 30% more tokens for the same text."
+facts_source = "Claude API docs (models overview), checked December 2026"
+
+[models.claude-opus]
+runtime = "anthropic"
+model = "claude-opus-5-5"
+thinking = "default"      # thinking cannot be disabled on Opus 5.5; effort is the only control, default medium
+price_in = 4.0
+price_out = 20.0
+tier = "cloud-reference"
+context_window = 1000000
+max_output = 128000
+about = "Claude Opus 5.5, the current Opus. Thinking cannot be disabled; effort is the only control, default medium."
+facts_source = "Claude API docs (models overview), checked December 2026"
+
+[models.gpt-sol]
+runtime = "openai"
+model = "gpt-6.2-sol"
+thinking = "low"          # sent as reasoning effort; this model rejects "none"
+price_in = 2.0
+price_out = 10.0
+tier = "cloud-reference"
+context_window = 1050000
+max_output = 128000
+about = "GPT-6.2 Sol, OpenAI's everyday model. Reasoning effort low..max; the API rejects none. Input text and images."
+facts_source = "developers.openai.com/api/docs/models/gpt-6.2-sol, checked December 2026"
+
+[models.gpt-luna]
+runtime = "openai"
+model = "gpt-6-luna"
+thinking = "off"          # sent as reasoning effort "none"
+price_in = 0.1
+price_out = 0.5
+tier = "cloud-cheap"
+context_window = 1050000
+max_output = 128000
+about = "GPT-6 Luna, OpenAI's most efficient model. Reasoning effort none..max (default medium); here none."
+facts_source = "developers.openai.com/api/docs/models/gpt-6-luna, checked December 2026"
+
+# Flagship, 4x the price of gpt-sol; enable when needed.
+# [models.gpt-astra]
+# runtime = "openai"
+# model = "gpt-6.2-astra"
+# price_in = 8.0
+# price_out = 40.0
+# thinking = "low"
+# tier = "cloud-reference"

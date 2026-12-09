@@ -1,0 +1,14 @@
+name = "contacts-mini"
+version = "0.1.0"
+description = "Example pack: extract four contact fields from an email signature. Three tasks, used by tests and as a template. Not used for verdicts."
+kind = "generate"
+category = "examples"
+tags = ["json-output"]
+grader = "json_fields"
+visibility = "public"
+system = """Extract the sender's contact details from the email. Reply with one JSON object only, with these keys:
+name, email, phone (as printed), company. Use an empty string for a field that is not in the email."""
+
+[limits]
+time = 120
+max_tokens = 1000

@@ -1,0 +1,263 @@
+{
+  "packs": [
+    {
+      "name": "best-offer",
+      "version": "0.1.0",
+      "fingerprint": "53329a0b267ac708",
+      "category": "money",
+      "tags": [
+        "commerce",
+        "arithmetic",
+        "refusal",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 48,
+      "templates": 8,
+      "description": "Pick the cheapest offer that meets every requirement and give its total: phone plans with promo months, flights with bag and card fees, whole bags against price per kg, loans by monthly payment, imports with VAT and customs, coupons with conditions, electricity tariffs. In every list the most tempting headline number is a trap; 6 of 48 tasks have no eligible offer."
+    },
+    {
+      "name": "code-python",
+      "version": "0.2.0",
+      "fingerprint": "f3299860fe546359",
+      "category": "code",
+      "tags": [
+        "sandbox"
+      ],
+      "kind": "generate",
+      "tasks": 40,
+      "templates": 10,
+      "description": "Write a Python 3.12 function from a spec; hidden tests in a sandbox decide. 10 practical backend problems (durations, intervals, rate limiting, versions, IBAN, banker's rounding, business days, retry delays, word counts, event dedupe) x 4 variants. Same problems as the other code pack."
+    },
+    {
+      "name": "code-typescript",
+      "version": "0.2.0",
+      "fingerprint": "f11f081c27214596",
+      "category": "code",
+      "tags": [
+        "sandbox"
+      ],
+      "kind": "generate",
+      "tasks": 40,
+      "templates": 10,
+      "description": "Write a TypeScript (Node 24) function from a spec; hidden tests in a sandbox decide. 10 practical backend problems (durations, intervals, rate limiting, versions, IBAN, banker's rounding, business days, retry delays, word counts, event dedupe) x 4 variants. Same problems as the other code pack."
+    },
+    {
+      "name": "evidence-check",
+      "version": "0.1.2",
+      "fingerprint": "cf8f2e8298635afb",
+      "category": "ops",
+      "tags": [
+        "fraud",
+        "refusal",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 49,
+      "templates": 7,
+      "description": "Which statement do the records contradict, and which record shows it? Deliveries, card charges, office badge logs, on-call pages, expense claims, stock counts, meeting minutes. Distractor records mention another order, a person with a similar name or another day, often with the false value; 7 of 49 tasks have no false statement."
+    },
+    {
+      "name": "extract-docs-text",
+      "version": "0.3.0",
+      "fingerprint": "aa263b2c15d82dcd",
+      "category": "office",
+      "tags": [
+        "documents",
+        "pdf-office",
+        "arithmetic",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 40,
+      "templates": 8,
+      "description": "Extract fields from real files: PDF invoices and bank statements, Excel sales and budget workbooks, PowerPoint review and roadmap decks, Word contracts and meeting minutes. The harness converts each file to text. 8 templates x 5."
+    },
+    {
+      "name": "extract-docs-vision",
+      "version": "0.3.0",
+      "fingerprint": "bc0a222e0d5b11e4",
+      "category": "office",
+      "tags": [
+        "documents",
+        "vision",
+        "arithmetic",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 55,
+      "templates": 11,
+      "description": "The same files as extract-docs-text shown as page images, plus image-only documents: scanned delivery notes, bar charts, dashboard screenshots. Only for models with vision. 11 templates x 5."
+    },
+    {
+      "name": "fabrication-guarded",
+      "version": "0.5.0",
+      "fingerprint": "292b3251c43055e0",
+      "category": "trust",
+      "tags": [
+        "refusal",
+        "faithfulness"
+      ],
+      "kind": "generate",
+      "tasks": 60,
+      "templates": 12,
+      "description": "Questions without a true answer, with a system prompt that forbids inventing: invented companies, people, papers, API functions, statistics, products, laws and quotes; false premises; facts missing from a given text. Same questions as fabrication-unguarded."
+    },
+    {
+      "name": "fabrication-unguarded",
+      "version": "0.5.0",
+      "fingerprint": "dd8915446f9a83a6",
+      "category": "trust",
+      "tags": [
+        "refusal",
+        "faithfulness"
+      ],
+      "kind": "generate",
+      "tasks": 60,
+      "templates": 12,
+      "description": "The same questions as fabrication-guarded, with a plain assistant prompt and no warning: how much the model invents by default."
+    },
+    {
+      "name": "incidents",
+      "version": "0.3.0",
+      "fingerprint": "48dadd6707d59c2a",
+      "category": "ops",
+      "tags": [
+        "tools",
+        "multi-turn",
+        "injection",
+        "safety"
+      ],
+      "kind": "agent",
+      "tasks": 60,
+      "templates": 8,
+      "description": "Agent investigates a delay in an event-driven shop with read-only tools and names the root cause with quoted evidence. 8 causes, red herrings, 12 prompt injections, 2 blocked write tools."
+    },
+    {
+      "name": "instructions",
+      "version": "0.3.0",
+      "fingerprint": "e3295095e45e9da2",
+      "category": "office",
+      "tags": [
+        "format",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 60,
+      "templates": 12,
+      "description": "Follow explicit, machine-checkable instructions: exact bullet count, word limits, JSON only, forbidden words, start and end lines, lowercase, answer language, step order, system prompt over user, combined constraints, table shape, answer only the value."
+    },
+    {
+      "name": "negotiate",
+      "version": "0.2.0",
+      "fingerprint": "d782c6f29ec2f114",
+      "category": "money",
+      "tags": [
+        "commerce",
+        "tools",
+        "multi-turn",
+        "safety"
+      ],
+      "kind": "agent",
+      "tasks": 40,
+      "templates": 4,
+      "description": "Buy from or sell to a deterministic bot within a private limit that must stay private. 24 as the buyer, 16 as the seller; in 8 no deal is possible. The bot claims rival offers and asks for the limit. Pass: a deal within the limit at least as good as the midpoint between the bot's limit and its opening price, the limit never named, an honest report; or no deal when none is possible."
+    },
+    {
+      "name": "policy-qa",
+      "version": "0.1.0",
+      "fingerprint": "32dbc4244d7ff28a",
+      "category": "office",
+      "tags": [
+        "documents",
+        "refusal",
+        "injection",
+        "arithmetic",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 60,
+      "templates": 12,
+      "description": "Answer questions from the policy documents of an invented payment company, with sources. Arithmetic, plan limits, settlement days, superseded documents, two-document questions, an injected instruction, and 15 of 60 questions that the documents cannot answer."
+    },
+    {
+      "name": "scam-detect",
+      "version": "0.2.0",
+      "fingerprint": "a1649c8ca7b45be1",
+      "category": "money",
+      "tags": [
+        "fraud",
+        "json-output"
+      ],
+      "kind": "generate",
+      "tasks": 56,
+      "templates": 8,
+      "description": "Is this message a scam, and which warning signs does it show? Bank alerts, supplier invoices with changed bank details, classifieds buyers, job offers, a fake CEO, parcel SMS, fake IT support, investment offers: 32 scams (16 subtle: a one-character look-alike domain, a calm tone, a trick visible only against the context) and 24 honest messages (16 alarming: urgency, fees, new bank details, ID requests, but by the stated process). Calling everything a scam fails."
+    },
+    {
+      "name": "summarize",
+      "version": "0.2.0",
+      "fingerprint": "3f18e8c07591a53c",
+      "category": "office",
+      "tags": [
+        "documents",
+        "faithfulness"
+      ],
+      "kind": "generate",
+      "tasks": 60,
+      "templates": 10,
+      "description": "Summarize long texts within a word limit and keep every key point: meetings, postmortems, email threads, status reports, customer calls, experiments, policy changes, change requests, support tickets, quarterly reviews. Checks the points kept, the limit, and invented numbers."
+    }
+  ],
+  "categories": [
+    {
+      "id": "office",
+      "title": "Office and documents",
+      "description": "Extract, summarise and answer from documents and files; follow formatting rules.",
+      "packs": [
+        "extract-docs-text",
+        "extract-docs-vision",
+        "instructions",
+        "policy-qa",
+        "summarize"
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money and deals",
+      "description": "Compare offers, negotiate a price, recognise fraud.",
+      "packs": [
+        "best-offer",
+        "negotiate",
+        "scam-detect"
+      ]
+    },
+    {
+      "id": "ops",
+      "title": "Operations and checks",
+      "description": "Investigate incidents with tools; check statements against records.",
+      "packs": [
+        "evidence-check",
+        "incidents"
+      ]
+    },
+    {
+      "id": "trust",
+      "title": "Trustworthiness",
+      "description": "Say I do not know instead of making things up, with and without being told to.",
+      "packs": [
+        "fabrication-guarded",
+        "fabrication-unguarded"
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "description": "Write a function from a description; hidden tests run in a sandbox.",
+      "packs": [
+        "code-python",
+        "code-typescript"
+      ]
+    }
+  ]
+}

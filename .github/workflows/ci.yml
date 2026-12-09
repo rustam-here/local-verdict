@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        # pull requests: Linux only (fast, 1x minutes); after a merge to main and on a manual run: Linux and macOS
+        # (the macOS sandbox path; macOS minutes count 10x on private repositories)
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0   # this project publishes exact tags only, no moving v10
+        with:
+          python-version: "3.12"
+      # TypeScript code tasks run on Node directly (--experimental-transform-types, Node 22.7+)
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: uv sync --frozen
+      - run: uv run ruff check src tests packs generators
+      - run: uv run ruff format --check src tests packs generators
+      # offline only: live Ollama tests are marked `ollama` and deselected by default
+      - run: uv run pytest -q
+      # bundled packs are generated: the committed files must match the generators exactly
+      - run: uv run python generators/build.py --check
+      # every pack: reference answers pass, empty and cheating answers fail
+      - run: |
+          for p in examples/packs/*/ packs/*/; do uv run local-verdict pack check "$p"; done
+
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ui
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          # newer setup-node caches the package manager from package.json by itself; Yarn appears only after corepack
+          package-manager-cache: false
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn build
+      # the built UI ships inside the Python package: it must match the sources
+      - run: git diff --exit-code -- ../src/local_verdict/web

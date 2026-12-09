@@ -1,0 +1,14 @@
+name = "instructions"
+version = "0.3.0"
+description = "Follow explicit, machine-checkable instructions: exact bullet count, word limits, JSON only, forbidden words, start and end lines, lowercase, answer language, step order, system prompt over user, combined constraints, table shape, answer only the value."
+kind = "generate"
+category = "office"
+tags = ["format", "json-output"]
+grader = "constraints"
+visibility = "public"
+group_by = "template"
+system = "You are a helpful assistant."
+
+[limits]
+time = 300
+max_tokens = 2000

@@ -1,0 +1,14 @@
+name = "evidence-check"
+version = "0.1.2"
+description = "Which statement do the records contradict, and which record shows it? Deliveries, card charges, office badge logs, on-call pages, expense claims, stock counts, meeting minutes. Distractor records mention another order, a person with a similar name or another day, often with the false value; 7 of 49 tasks have no false statement."
+kind = "generate"
+category = "ops"
+tags = ["fraud", "refusal", "json-output"]
+grader = "grader.py"
+visibility = "public"
+group_by = "template"
+system = """You check statements against records. Use only the records given. Reply with the JSON object only."""
+
+[limits]
+time = 300
+max_tokens = 3000

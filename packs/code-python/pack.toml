@@ -1,0 +1,14 @@
+name = "code-python"
+version = "0.2.0"
+description = "Write a Python 3.12 function from a spec; hidden tests in a sandbox decide. 10 practical backend problems (durations, intervals, rate limiting, versions, IBAN, banker's rounding, business days, retry delays, word counts, event dedupe) x 4 variants. Same problems as the other code pack."
+kind = "generate"
+category = "code"
+tags = ["sandbox"]
+grader = "code"
+visibility = "public"
+group_by = "problem"
+system = "You are an expert Python developer. Write correct, complete code."
+
+[limits]
+time = 300
+max_tokens = 4000

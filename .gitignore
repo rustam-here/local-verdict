@@ -1,0 +1,17 @@
+# secrets
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# eval output (history lives in ~/.local/share/local-verdict)
+logs/
+*.eval
+# macOS / SMB
+.DS_Store
+._*

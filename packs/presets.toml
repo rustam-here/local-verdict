@@ -1,0 +1,31 @@
+# Presets for the "best set" tab: typical mixes of work. Edit freely; unknown pack names are ignored.
+
+[[preset]]
+id = "developer"
+title = "Developer"
+description = "Write Python and TypeScript, follow exact formats, investigate incidents."
+packs = ["code-python", "code-typescript", "instructions", "incidents"]
+
+[[preset]]
+id = "office"
+title = "Office assistant"
+description = "Summaries, data from documents and scans, answers from policies."
+packs = ["summarize", "extract-docs-text", "extract-docs-vision", "policy-qa", "instructions"]
+
+[[preset]]
+id = "finance"
+title = "Finance back office"
+description = "Invoices and statements, checking claims against records, fraud, the right offer."
+packs = ["extract-docs-text", "evidence-check", "scam-detect", "best-offer", "policy-qa"]
+
+[[preset]]
+id = "deals"
+title = "Deals and shopping"
+description = "Compare offers, negotiate within a limit, avoid scams."
+packs = ["best-offer", "negotiate", "scam-detect"]
+
+[[preset]]
+id = "trust"
+title = "Reliable facts"
+description = "Do not make things up, answer only from sources, check statements."
+packs = ["fabrication-guarded", "fabrication-unguarded", "policy-qa", "evidence-check"]

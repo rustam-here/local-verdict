@@ -1,0 +1,14 @@
+name = "best-offer"
+version = "0.1.0"
+description = "Pick the cheapest offer that meets every requirement and give its total: phone plans with promo months, flights with bag and card fees, whole bags against price per kg, loans by monthly payment, imports with VAT and customs, coupons with conditions, electricity tariffs. In every list the most tempting headline number is a trap; 6 of 48 tasks have no eligible offer."
+kind = "generate"
+category = "money"
+tags = ["commerce", "arithmetic", "refusal", "json-output"]
+grader = "grader.py"
+visibility = "public"
+group_by = "template"
+system = """You compare offers for a customer. Use only the numbers given. Show no working: reply with the JSON object only."""
+
+[limits]
+time = 300
+max_tokens = 3000

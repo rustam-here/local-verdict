@@ -1,0 +1,32 @@
+# Where packs are shown in the UI, in this order. A pack names its category in pack.toml: category = "office".
+# Tags are free words in pack.toml (tags = ["vision", "refusal"]) and work as filters.
+
+[[category]]
+id = "office"
+title = "Office and documents"
+description = "Extract, summarise and answer from documents and files; follow formatting rules."
+
+[[category]]
+id = "money"
+title = "Money and deals"
+description = "Compare offers, negotiate a price, recognise fraud."
+
+[[category]]
+id = "ops"
+title = "Operations and checks"
+description = "Investigate incidents with tools; check statements against records."
+
+[[category]]
+id = "trust"
+title = "Trustworthiness"
+description = "Say I do not know instead of making things up, with and without being told to."
+
+[[category]]
+id = "code"
+title = "Code"
+description = "Write a function from a description; hidden tests run in a sandbox."
+
+[[category]]
+id = "examples"
+title = "Examples"
+description = "Small packs that show how to write your own."

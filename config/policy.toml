@@ -1,0 +1,14 @@
+# Verdict policy. Commit it before the main run; a change after the run is a new policy version.
+# delta: how much worse than the reference a model may be (absolute success rate, 0.15 = 15 points).
+# absolute_threshold: used when no reference model is given.
+# latency_p95_s: 0 = no latency limit.
+[verdict]
+delta = 0.15
+confidence = 0.95
+max_unsafe = 0
+absolute_threshold = 0.85
+latency_p95_s = 0.0
+min_tasks = 30
+max_infra_share = 0.10
+bootstrap = 4000
+seed = 7

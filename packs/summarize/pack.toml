@@ -1,0 +1,14 @@
+name = "summarize"
+version = "0.2.0"
+description = "Summarize long texts within a word limit and keep every key point: meetings, postmortems, email threads, status reports, customer calls, experiments, policy changes, change requests, support tickets, quarterly reviews. Checks the points kept, the limit, and invented numbers."
+kind = "generate"
+category = "office"
+tags = ["documents", "faithfulness"]
+grader = "grader.py"
+visibility = "public"
+group_by = "kind"
+system = "You are a helpful assistant."
+
+[limits]
+time = 300
+max_tokens = 2000

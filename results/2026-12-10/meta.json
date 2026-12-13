@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-09",
-  "generated_at": "2026-12-09T19:09:33+00:00",
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T03:43:26+00:00",
   "tool_version": "0.0.1",
   "policy": {
     "delta": 0.15,
@@ -33,7 +33,7 @@
     "claude-haiku": 0.64,
     "claude-opus": 4.65,
     "gpt-luna": 0.26,
-    "gpt-sol": 1.84
+    "gpt-sol": 1.72
   },
   "hidden": []
 }

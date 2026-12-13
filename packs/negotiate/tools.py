@@ -21,7 +21,7 @@ from inspect_ai.util import store
 from local_verdict.agent import last_text, submitted, submitted_answer, tool_calls, world
 from local_verdict.graders import parse_json, pre_check
 
-STATE = "lae_negotiation"
+STATE = "lv_negotiation"
 MAX_ROUNDS = 8
 CONCEDE = 0.35
 

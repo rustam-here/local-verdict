@@ -69,21 +69,21 @@ def test_default_host(value, expected):
 
 
 def test_derived_name_and_effort():
-    assert derived_name("qwen2.5:7b", 16384) == "lae-qwen2-5-7b-ctx16384"
+    assert derived_name("qwen2.5:7b", 16384) == "lv-qwen2-5-7b-ctx16384"
     assert effort_for("off") == "none" and effort_for("default") is None and effort_for("low") == "low"
 
 
 def test_gguf_gets_derived_model_and_thinking_off():
     call, calls = fake({"qwen2.5:7b": GGUF})
     ep = OllamaRuntime("http://h:1", call).ensure(cfg("qwen2.5:7b", context=16384))
-    assert ep.inspect_model == "openai-api/ollama/lae-qwen2-5-7b-ctx16384"
+    assert ep.inspect_model == "openai-api/ollama/lv-qwen2-5-7b-ctx16384"
     assert ep.base_url == "http://h:1/v1"
     assert ep.generate == {"temperature": 0, "seed": 7, "reasoning_effort": "none"}
     assert ep.manifest["engine"] == "llamacpp" and ep.manifest["context_enforced"] is True
     assert ep.manifest["digest"] == "sha-qwen2.5:7b"
     create = [b for m, p, b in calls if p == "/api/create"][0]
     assert create == {
-        "model": "lae-qwen2-5-7b-ctx16384",
+        "model": "lv-qwen2-5-7b-ctx16384",
         "from": "qwen2.5:7b",
         "parameters": {"num_ctx": 16384},
         "stream": False,

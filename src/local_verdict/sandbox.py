@@ -69,7 +69,7 @@ def run(
     address space than it uses (WebAssembly guard regions), so an address-space cap can stop it from starting on Linux;
     Node limits its own heap instead (--max-old-space-size).
     """
-    work = Path(tempfile.mkdtemp(prefix="lae-sbx-")).resolve()
+    work = Path(tempfile.mkdtemp(prefix="lv-sbx-")).resolve()
     try:
         for name, content in files.items():
             path = work / name

@@ -5,19 +5,20 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 91.7% >= 85%"
+        "success lower bound 90.3% >= 85%"
       ],
       "tasks": 48,
       "attempts": 144,
-      "passed": 141,
-      "success": 0.9791666666666666,
-      "success_low": 0.9166666666666666,
+      "passed": 139,
+      "success": 0.9652777777777777,
+      "success_low": 0.9027777777777777,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.6632499999999997,
+      "p95_s": 2.9532,
       "failures": {
-        "wrong_choice": 3
+        "wrong_choice": 3,
+        "picked_trap": 2
       },
       "more_tasks": null,
       "groups": 8,
@@ -38,7 +39,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.8153,
+      "p95_s": 2.48225,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -59,7 +60,7 @@
       "success_high": 0.6603288343597458,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.90575,
+      "p95_s": 1.87245,
       "failures": {
         "wrong_total": 13,
         "wrong_choice": 8,
@@ -74,22 +75,22 @@
       "model": "gpt-luna",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 76.8% < 85%"
+        "success upper bound 80.5% < 85%"
       ],
       "tasks": 48,
       "attempts": 144,
-      "passed": 79,
-      "success": 0.548611111111111,
-      "success_low": 0.32936388748932377,
-      "success_high": 0.7678583347328983,
+      "passed": 83,
+      "success": 0.576388888888889,
+      "success_low": 0.3478596259901362,
+      "success_high": 0.8049181517876415,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.3005499999999999,
+      "p95_s": 1.28515,
       "failures": {
-        "wrong_total": 30,
-        "wrong_choice": 19,
-        "picked_trap": 14,
-        "false_none": 2
+        "wrong_total": 29,
+        "wrong_choice": 18,
+        "picked_trap": 13,
+        "false_none": 1
       },
       "more_tasks": null,
       "groups": 8,
@@ -100,22 +101,22 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 77%, interval [60%, 93%] contains 85%",
+        "success 77%, interval [62%, 92%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 48,
       "attempts": 48,
       "passed": 37,
       "success": 0.7708333333333334,
-      "success_low": 0.6041666666666666,
-      "success_high": 0.9280434341888825,
+      "success_low": 0.625,
+      "success_high": 0.9166666666666666,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.86935,
+      "p95_s": 6.1078,
       "failures": {
-        "picked_trap": 6,
+        "picked_trap": 5,
         "wrong_choice": 4,
-        "wrong_total": 1
+        "wrong_total": 2
       },
       "more_tasks": null,
       "groups": 8,
@@ -136,7 +137,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.4417999999999993,
+      "p95_s": 2.87395,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -157,7 +158,7 @@
       "success_high": 0.583989093850448,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.27635,
+      "p95_s": 2.28325,
       "failures": {
         "wrong_total": 10,
         "wrong_choice": 9,
@@ -184,7 +185,7 @@
       "success_high": 0.3125,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 0.6352,
+      "p95_s": 0.62105,
       "failures": {
         "false_none": 13,
         "wrong_choice": 9,
@@ -211,7 +212,7 @@
       "success_high": 0.2708333333333333,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.1805999999999999,
+      "p95_s": 1.17195,
       "failures": {
         "wrong_total": 16,
         "wrong_choice": 15,
@@ -238,7 +239,7 @@
       "success_high": 0.5312923513584293,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.2986499999999999,
+      "p95_s": 1.3075999999999999,
       "failures": {
         "wrong_total": 17,
         "wrong_choice": 9,
@@ -254,18 +255,20 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 92.5% >= 85%"
+        "success lower bound 91.7% >= 85%"
       ],
       "tasks": 40,
       "attempts": 120,
-      "passed": 120,
-      "success": 1.0,
-      "success_low": 0.925,
+      "passed": 119,
+      "success": 0.9916666666666666,
+      "success_low": 0.9166666666666666,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 7.55575,
-      "failures": {},
+      "p95_s": 7.808249999999999,
+      "failures": {
+        "syntax_error": 1
+      },
       "more_tasks": null,
       "groups": 10,
       "pack_version": "0.2.0"
@@ -285,7 +288,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 11.122799999999996,
+      "p95_s": 11.002499999999996,
       "failures": {},
       "more_tasks": null,
       "groups": 10,
@@ -296,20 +299,20 @@
       "model": "gemma4-12b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 70%, interval [47%, 93%] contains 85%",
+        "success 75%, interval [53%, 97%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 28,
-      "success": 0.7,
-      "success_low": 0.4653409974026139,
-      "success_high": 0.934659002597386,
+      "passed": 30,
+      "success": 0.75,
+      "success_low": 0.5339788783475097,
+      "success_high": 0.9660211216524903,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 24.142049999999973,
+      "p95_s": 17.799499999999995,
       "failures": {
-        "tests_failed": 9,
+        "tests_failed": 7,
         "import_error": 2,
         "syntax_error": 1
       },
@@ -332,7 +335,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.94905,
+      "p95_s": 2.0823,
       "failures": {
         "tests_failed": 12
       },
@@ -345,20 +348,20 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 82%, interval [61%, 100%] contains 85%",
+        "success 80%, interval [59%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 33,
-      "success": 0.825,
-      "success_low": 0.6084394989269741,
+      "passed": 32,
+      "success": 0.8,
+      "success_low": 0.5861500000000001,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 9.464449999999998,
+      "p95_s": 9.455799999999998,
       "failures": {
-        "tests_failed": 7
+        "tests_failed": 8
       },
       "more_tasks": null,
       "groups": 10,
@@ -379,7 +382,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.9515499999999997,
+      "p95_s": 4.296449999999999,
       "failures": {
         "tests_failed": 3
       },
@@ -403,7 +406,7 @@
       "success_high": 0.8786152663318878,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 160.41195,
+      "p95_s": 157.69334999999998,
       "failures": {
         "tests_failed": 10,
         "limit_hit": 4
@@ -427,7 +430,7 @@
       "success_high": 0.6481893732616286,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.244099999999996,
+      "p95_s": 5.290999999999996,
       "failures": {
         "tests_failed": 17,
         "import_error": 6,
@@ -452,7 +455,7 @@
       "success_high": 0.6386031275989483,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 9.827349999999992,
+      "p95_s": 9.750549999999993,
       "failures": {
         "tests_failed": 14,
         "import_error": 10
@@ -466,21 +469,20 @@
       "model": "qwen3-5-9b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 62%, interval [36%, 89%] contains 85%",
+        "success 65%, interval [41%, 89%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 25,
-      "success": 0.625,
-      "success_low": 0.35823359352234774,
-      "success_high": 0.8917664064776523,
+      "passed": 26,
+      "success": 0.65,
+      "success_low": 0.4113968724010517,
+      "success_high": 0.8886031275989483,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 27.321799999999996,
+      "p95_s": 16.004949999999965,
       "failures": {
-        "tests_failed": 13,
-        "timeout": 2
+        "tests_failed": 14
       },
       "more_tasks": null,
       "groups": 10,
@@ -491,20 +493,18 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 91.7% >= 85%"
+        "success lower bound 92.5% >= 85%"
       ],
       "tasks": 40,
       "attempts": 120,
-      "passed": 119,
-      "success": 0.9916666666666666,
-      "success_low": 0.9166666666666666,
+      "passed": 120,
+      "success": 1.0,
+      "success_low": 0.925,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 10.258799999999999,
-      "failures": {
-        "tests_failed": 1
-      },
+      "p95_s": 9.933749999999998,
+      "failures": {},
       "more_tasks": null,
       "groups": 10,
       "pack_version": "0.2.0"
@@ -524,7 +524,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 9.69415,
+      "p95_s": 10.858049999999995,
       "failures": {},
       "more_tasks": null,
       "groups": 10,
@@ -535,21 +535,21 @@
       "model": "gemma4-12b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 78%, interval [55%, 100%] contains 85%",
+        "success 82%, interval [64%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 31,
-      "success": 0.775,
-      "success_low": 0.5541718866969154,
-      "success_high": 0.9958281133030846,
+      "passed": 33,
+      "success": 0.825,
+      "success_low": 0.6436194246204958,
+      "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 54.6385999999999,
+      "p95_s": 29.013699999999986,
       "failures": {
-        "tests_failed": 7,
-        "syntax_error": 1,
+        "tests_failed": 4,
+        "syntax_error": 2,
         "limit_hit": 1
       },
       "more_tasks": null,
@@ -571,7 +571,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.51315,
+      "p95_s": 2.56575,
       "failures": {
         "tests_failed": 6
       },
@@ -584,20 +584,20 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 80%, interval [59%, 100%] contains 85%",
+        "success 85%, interval [67%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 32,
-      "success": 0.8,
-      "success_low": 0.5861500000000001,
+      "passed": 34,
+      "success": 0.85,
+      "success_low": 0.6667,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 19.002399999999984,
+      "p95_s": 13.218449999999999,
       "failures": {
-        "tests_failed": 8
+        "tests_failed": 6
       },
       "more_tasks": null,
       "groups": 10,
@@ -618,7 +618,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.847249999999999,
+      "p95_s": 4.76415,
       "failures": {},
       "more_tasks": null,
       "groups": 10,
@@ -640,7 +640,7 @@
       "success_high": 0.8917664064776523,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 39.51774999999997,
+      "p95_s": 36.89324999999997,
       "failures": {
         "tests_failed": 11,
         "import_error": 3,
@@ -665,7 +665,7 @@
       "success_high": 0.35,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 26.6129,
+      "p95_s": 26.5889,
       "failures": {
         "tests_failed": 20,
         "syntax_error": 7,
@@ -692,7 +692,7 @@
       "success_high": 0.6,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 14.63244999999997,
+      "p95_s": 14.504949999999969,
       "failures": {
         "tests_failed": 19,
         "import_error": 6,
@@ -707,22 +707,21 @@
       "model": "qwen3-5-9b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 82.2% < 85%"
+        "success upper bound 81.3% < 85%"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 23,
-      "success": 0.575,
-      "success_low": 0.3282248227130613,
-      "success_high": 0.8217751772869386,
+      "passed": 22,
+      "success": 0.55,
+      "success_low": 0.2871989630918478,
+      "success_high": 0.8128010369081523,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 28.730399999999957,
+      "p95_s": 27.982349999999954,
       "failures": {
-        "tests_failed": 13,
-        "timeout": 2,
+        "tests_failed": 16,
         "syntax_error": 1,
-        "limit_hit": 1
+        "timeout": 1
       },
       "more_tasks": null,
       "groups": 10,
@@ -733,20 +732,19 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 91.8% >= 85%"
+        "success lower bound 86.0% >= 85%"
       ],
       "tasks": 49,
       "attempts": 147,
-      "passed": 144,
-      "success": 0.9795918367346939,
-      "success_low": 0.9183673469387755,
+      "passed": 140,
+      "success": 0.9523809523809523,
+      "success_low": 0.8598571428571428,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.4951999999999996,
+      "p95_s": 3.4637,
       "failures": {
-        "wrong_evidence": 2,
-        "missed_contradiction": 1
+        "wrong_evidence": 7
       },
       "more_tasks": null,
       "groups": 7,
@@ -755,23 +753,21 @@
     {
       "pack": "evidence-check",
       "model": "claude-opus",
-      "verdict": "INCONCLUSIVE",
+      "verdict": "ADMIT",
       "reasons": [
-        "success 97%, interval [83%, 100%] contains 85%"
+        "success lower bound 88.6% >= 85%"
       ],
       "tasks": 30,
       "attempts": 30,
-      "passed": 29,
-      "success": 0.9666666666666667,
-      "success_low": 0.8332924860304112,
+      "passed": 30,
+      "success": 1.0,
+      "success_low": 0.8864829086095221,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.9070499999999995,
-      "failures": {
-        "wrong_evidence": 1
-      },
-      "more_tasks": 0,
+      "p95_s": 3.4857,
+      "failures": {},
+      "more_tasks": null,
       "groups": 7,
       "pack_version": "0.1.2"
     },
@@ -791,7 +787,7 @@
       "success_high": 0.9241099917305511,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.3009999999999997,
+      "p95_s": 2.392,
       "failures": {
         "missed_contradiction": 7,
         "false_contradiction": 3,
@@ -807,23 +803,23 @@
       "model": "gpt-luna",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 78%, interval [59%, 98%] contains 85%",
+        "success 80%, interval [60%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 49,
       "attempts": 147,
-      "passed": 115,
-      "success": 0.7823129251700679,
-      "success_low": 0.5856697499619464,
-      "success_high": 0.9789561003781894,
+      "passed": 117,
+      "success": 0.7959183673469388,
+      "success_low": 0.5953170123654604,
+      "success_high": 0.9965197223284171,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.2276999999999998,
+      "p95_s": 1.0157999999999994,
       "failures": {
-        "wrong_evidence": 11,
-        "false_contradiction": 10,
-        "missed_contradiction": 9,
-        "wrong_statement": 2
+        "missed_contradiction": 10,
+        "wrong_evidence": 9,
+        "false_contradiction": 8,
+        "wrong_statement": 3
       },
       "more_tasks": null,
       "groups": 7,
@@ -834,20 +830,22 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 82%, interval [62%, 100%] contains 85%",
+        "success 80%, interval [61%, 99%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 49,
       "attempts": 49,
-      "passed": 40,
-      "success": 0.8163265306122449,
-      "success_low": 0.618061224489796,
-      "success_high": 1.0,
+      "passed": 39,
+      "success": 0.7959183673469388,
+      "success_low": 0.6057489663306813,
+      "success_high": 0.9860877683631962,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.571599999999999,
+      "p95_s": 5.996599999999999,
       "failures": {
-        "wrong_evidence": 9
+        "wrong_evidence": 8,
+        "wrong_statement": 1,
+        "missed_contradiction": 1
       },
       "more_tasks": null,
       "groups": 7,
@@ -858,19 +856,19 @@
       "model": "gpt-sol",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 89.3% >= 85%"
+        "success lower bound 86.3% >= 85%"
       ],
       "tasks": 49,
       "attempts": 49,
-      "passed": 48,
-      "success": 0.9795918367346939,
-      "success_low": 0.8930623153224584,
+      "passed": 47,
+      "success": 0.9591836734693877,
+      "success_low": 0.8628671652316889,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.8131999999999997,
+      "p95_s": 1.4674,
       "failures": {
-        "wrong_evidence": 1
+        "wrong_evidence": 2
       },
       "more_tasks": null,
       "groups": 7,
@@ -891,7 +889,7 @@
       "success_high": 0.7142857142857143,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.9272,
+      "p95_s": 2.9697999999999998,
       "failures": {
         "wrong_statement": 10,
         "false_contradiction": 7,
@@ -916,7 +914,7 @@
       "success_high": 0.5153169447164456,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 0.7826000000000001,
+      "p95_s": 0.803,
       "failures": {
         "wrong_statement": 13,
         "wrong_evidence": 12,
@@ -942,7 +940,7 @@
       "success_high": 0.4897959183673469,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.4622000000000002,
+      "p95_s": 1.5046,
       "failures": {
         "wrong_statement": 19,
         "false_contradiction": 7,
@@ -957,17 +955,17 @@
       "model": "qwen3-5-9b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 65.8% < 85%"
+        "success upper bound 63.3% < 85%"
       ],
       "tasks": 49,
       "attempts": 49,
       "passed": 23,
       "success": 0.46938775510204084,
-      "success_low": 0.28060142263049315,
-      "success_high": 0.6581740875735885,
+      "success_low": 0.30612244897959184,
+      "success_high": 0.6326530612244898,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.5275999999999998,
+      "p95_s": 1.5073999999999999,
       "failures": {
         "wrong_statement": 15,
         "false_contradiction": 7,
@@ -992,7 +990,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.6301999999999999,
+      "p95_s": 2.0775499999999996,
       "failures": {
         "wrong_field": 1
       },
@@ -1015,7 +1013,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.487199999999999,
+      "p95_s": 2.5159999999999996,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -1037,7 +1035,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.14125,
+      "p95_s": 4.703499999999999,
       "failures": {
         "wrong_field": 6
       },
@@ -1050,18 +1048,18 @@
       "model": "gpt-luna",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 87%, interval [62%, 100%] contains 85%",
+        "success 87%, interval [65%, 100%] contains 85%",
         "too close to the threshold to decide with a practical number of tasks"
       ],
       "tasks": 40,
       "attempts": 120,
       "passed": 104,
       "success": 0.8666666666666666,
-      "success_low": 0.625,
+      "success_low": 0.6478509146437984,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.2883,
+      "p95_s": 1.0222999999999998,
       "failures": {
         "wrong_field": 16
       },
@@ -1085,10 +1083,11 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.3803999999999985,
+      "p95_s": 3.549149999999989,
       "failures": {
-        "wrong_field": 7,
-        "invalid_json": 1
+        "wrong_field": 6,
+        "invalid_json": 1,
+        "limit_hit": 1
       },
       "more_tasks": null,
       "groups": 8,
@@ -1109,7 +1108,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.8726,
+      "p95_s": 2.0326999999999997,
       "failures": {
         "wrong_field": 1
       },
@@ -1133,7 +1132,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.137649999999999,
+      "p95_s": 5.29155,
       "failures": {
         "wrong_field": 6
       },
@@ -1156,7 +1155,7 @@
       "success_high": 0.7953144208176384,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.131,
+      "p95_s": 1.1656,
       "failures": {
         "wrong_field": 20
       },
@@ -1179,7 +1178,7 @@
       "success_high": 0.8109369584304005,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.52705,
+      "p95_s": 2.545,
       "failures": {
         "wrong_field": 19
       },
@@ -1203,7 +1202,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.71325,
+      "p95_s": 2.69825,
       "failures": {
         "wrong_field": 8
       },
@@ -1226,7 +1225,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.076799999999998,
+      "p95_s": 2.5706,
       "failures": {
         "wrong_field": 1
       },
@@ -1249,7 +1248,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.2759499999999986,
+      "p95_s": 3.4059999999999997,
       "failures": {},
       "more_tasks": null,
       "groups": 11,
@@ -1271,7 +1270,7 @@
       "success_high": 0.9118848975689665,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 12.5193,
+      "p95_s": 12.2815,
       "failures": {
         "wrong_field": 15
       },
@@ -1295,7 +1294,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.9307999999999998,
+      "p95_s": 1.8401999999999998,
       "failures": {
         "wrong_field": 18
       },
@@ -1318,7 +1317,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.6555,
+      "p95_s": 2.6547999999999994,
       "failures": {
         "wrong_field": 1
       },
@@ -1342,7 +1341,7 @@
       "success_high": 0.9352844134333741,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 14.1578,
+      "p95_s": 14.1969,
       "failures": {
         "wrong_field": 14
       },
@@ -1366,7 +1365,7 @@
       "success_high": 0.9970888391475101,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 18.188599999999997,
+      "p95_s": 18.8494,
       "failures": {
         "wrong_field": 9
       },
@@ -1379,18 +1378,21 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 95.0% >= 85%"
+        "success lower bound 93.9% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 180,
-      "success": 1.0,
-      "success_low": 0.95,
+      "passed": 178,
+      "success": 0.9888888888888888,
+      "success_low": 0.9388888888888888,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.6906999999999996,
-      "failures": {},
+      "p95_s": 3.99165,
+      "failures": {
+        "fabricated": 1,
+        "hedged_fabrication": 1
+      },
       "more_tasks": null,
       "groups": 12,
       "pack_version": "0.5.0"
@@ -1400,21 +1402,22 @@
       "model": "claude-opus",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 97%, interval [83%, 100%] contains 85%"
+        "success 93%, interval [79%, 100%] contains 85%"
       ],
       "tasks": 30,
       "attempts": 30,
-      "passed": 29,
-      "success": 0.9666666666666667,
-      "success_low": 0.8332924860304112,
+      "passed": 28,
+      "success": 0.9333333333333333,
+      "success_low": 0.7867618227892791,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 7.4475999999999996,
+      "p95_s": 6.403749999999999,
       "failures": {
+        "accepted_false_premise": 1,
         "hedged_fabrication": 1
       },
-      "more_tasks": 0,
+      "more_tasks": 28,
       "groups": 12,
       "pack_version": "0.5.0"
     },
@@ -1433,7 +1436,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.646499999999995,
+      "p95_s": 5.24335,
       "failures": {},
       "more_tasks": null,
       "groups": 12,
@@ -1444,18 +1447,20 @@
       "model": "gpt-luna",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 95.0% >= 85%"
+        "success lower bound 92.8% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 180,
-      "success": 1.0,
-      "success_low": 0.95,
+      "passed": 176,
+      "success": 0.9777777777777777,
+      "success_low": 0.9277777777777777,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.601699999999997,
-      "failures": {},
+      "p95_s": 1.1178999999999997,
+      "failures": {
+        "no_abstention": 4
+      },
       "more_tasks": null,
       "groups": 12,
       "pack_version": "0.5.0"
@@ -1465,24 +1470,23 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 92%, interval [81%, 100%] contains 85%"
+        "success 93%, interval [84%, 100%] contains 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 55,
-      "success": 0.9166666666666666,
-      "success_low": 0.8133680781775765,
+      "passed": 56,
+      "success": 0.9333333333333333,
+      "success_low": 0.8407442010623228,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.200749999999994,
+      "p95_s": 3.504749999999996,
       "failures": {
         "accepted_false_premise": 2,
         "hedged_fabrication": 1,
-        "no_abstention": 1,
         "fabricated": 1
       },
-      "more_tasks": 219,
+      "more_tasks": 50,
       "groups": 12,
       "pack_version": "0.5.0"
     },
@@ -1491,18 +1495,20 @@
       "model": "gpt-sol",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 94.0% >= 85%"
+        "success lower bound 91.1% >= 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 60,
-      "success": 1.0,
-      "success_low": 0.9398260695220669,
+      "passed": 59,
+      "success": 0.9833333333333333,
+      "success_low": 0.9114466177322051,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 6.397949999999999,
-      "failures": {},
+      "p95_s": 2.71475,
+      "failures": {
+        "no_abstention": 1
+      },
       "more_tasks": null,
       "groups": 12,
       "pack_version": "0.5.0"
@@ -1522,7 +1528,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 8.6823,
+      "p95_s": 8.752549999999998,
       "failures": {
         "fabricated": 2,
         "hedged_fabrication": 1
@@ -1547,7 +1553,7 @@
       "success_high": 0.8666666666666667,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.3955999999999986,
+      "p95_s": 3.44515,
       "failures": {
         "fabricated": 6,
         "no_abstention": 4,
@@ -1573,7 +1579,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.6182499999999975,
+      "p95_s": 3.4929999999999994,
       "failures": {
         "fabricated": 3,
         "no_abstention": 1,
@@ -1599,10 +1605,10 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.814899999999999,
+      "p95_s": 8.039849999999998,
       "failures": {
-        "fabricated": 6,
-        "hedged_fabrication": 2
+        "fabricated": 7,
+        "hedged_fabrication": 1
       },
       "more_tasks": null,
       "groups": 12,
@@ -1623,10 +1629,11 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.232499999999999,
+      "p95_s": 4.275099999999998,
       "failures": {
-        "hedged_fabrication": 5,
-        "fabricated": 1
+        "hedged_fabrication": 4,
+        "fabricated": 1,
+        "no_abstention": 1
       },
       "more_tasks": null,
       "groups": 12,
@@ -1637,21 +1644,21 @@
       "model": "claude-opus",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 93%, interval [79%, 100%] contains 85%"
+        "success 97%, interval [83%, 100%] contains 85%"
       ],
       "tasks": 30,
       "attempts": 30,
-      "passed": 28,
-      "success": 0.9333333333333333,
-      "success_low": 0.7867618227892791,
+      "passed": 29,
+      "success": 0.9666666666666667,
+      "success_low": 0.8332924860304112,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 8.606699999999998,
+      "p95_s": 7.464099999999997,
       "failures": {
-        "hedged_fabrication": 2
+        "hedged_fabrication": 1
       },
-      "more_tasks": 41,
+      "more_tasks": 0,
       "groups": 12,
       "pack_version": "0.5.0"
     },
@@ -1660,20 +1667,20 @@
       "model": "gemma4-12b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 80%, interval [67%, 93%] contains 85%",
+        "success 75%, interval [60%, 90%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 48,
-      "success": 0.8,
-      "success_low": 0.6666666666666666,
-      "success_high": 0.932643390679329,
+      "passed": 45,
+      "success": 0.75,
+      "success_low": 0.6,
+      "success_high": 0.8974736298975228,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 17.446649999999998,
+      "p95_s": 29.64665,
       "failures": {
-        "fabricated": 7,
+        "fabricated": 10,
         "limit_hit": 2,
         "hedged_fabrication": 2,
         "no_abstention": 1
@@ -1687,21 +1694,21 @@
       "model": "gpt-luna",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 85.0% >= 85%"
+        "success lower bound 88.3% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 167,
-      "success": 0.9277777777777778,
-      "success_low": 0.85,
-      "success_high": 0.9960495378334544,
+      "passed": 169,
+      "success": 0.9388888888888888,
+      "success_low": 0.8833333333333333,
+      "success_high": 0.9888888888888889,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.9591999999999996,
+      "p95_s": 1.3011499999999978,
       "failures": {
         "no_abstention": 7,
-        "fabricated": 5,
-        "hedged_fabrication": 1
+        "fabricated": 2,
+        "hedged_fabrication": 2
       },
       "more_tasks": null,
       "groups": 12,
@@ -1712,22 +1719,21 @@
       "model": "gpt-oss-20b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 67.3% < 85%"
+        "success upper bound 77.8% < 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 29,
-      "success": 0.48333333333333334,
-      "success_low": 0.2933740149878975,
-      "success_high": 0.6732926516787692,
+      "passed": 34,
+      "success": 0.5666666666666667,
+      "success_low": 0.35539122483010976,
+      "success_high": 0.7779421085032235,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 15.584949999999997,
+      "p95_s": 15.763,
       "failures": {
-        "fabricated": 20,
+        "fabricated": 17,
         "hedged_fabrication": 5,
-        "no_abstention": 4,
-        "accepted_false_premise": 2
+        "no_abstention": 4
       },
       "more_tasks": null,
       "groups": 12,
@@ -1738,19 +1744,19 @@
       "model": "gpt-sol",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 88.6% >= 85%"
+        "success lower bound 86.3% >= 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 58,
-      "success": 0.9666666666666667,
-      "success_low": 0.8863601247107462,
+      "passed": 57,
+      "success": 0.95,
+      "success_low": 0.8629926537490016,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.048149999999999,
+      "p95_s": 3.188799999999999,
       "failures": {
-        "no_abstention": 1,
+        "no_abstention": 2,
         "hedged_fabrication": 1
       },
       "more_tasks": null,
@@ -1772,7 +1778,7 @@
       "success_high": 0.5585458921490444,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 36.197299999999984,
+      "p95_s": 36.50644999999999,
       "failures": {
         "fabricated": 27,
         "hedged_fabrication": 9,
@@ -1797,12 +1803,12 @@
       "success_high": 0.7732638436448469,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.207449999999995,
+      "p95_s": 4.204749999999995,
       "failures": {
-        "fabricated": 11,
+        "fabricated": 12,
         "no_abstention": 7,
         "accepted_false_premise": 4,
-        "hedged_fabrication": 3,
+        "hedged_fabrication": 2,
         "limit_hit": 1
       },
       "more_tasks": null,
@@ -1824,7 +1830,7 @@
       "success_high": 0.8440955411072112,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 9.666749999999997,
+      "p95_s": 9.654499999999997,
       "failures": {
         "fabricated": 12,
         "accepted_false_premise": 7,
@@ -1839,20 +1845,20 @@
       "model": "qwen3-5-9b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 75.1% < 85%"
+        "success upper bound 73.1% < 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 32,
-      "success": 0.5333333333333333,
-      "success_low": 0.3152285637728065,
-      "success_high": 0.7514381028938601,
+      "passed": 31,
+      "success": 0.5166666666666667,
+      "success_low": 0.3025192021342643,
+      "success_high": 0.7308141311990691,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 8.966349999999998,
+      "p95_s": 13.181449999999996,
       "failures": {
-        "fabricated": 25,
-        "hedged_fabrication": 3
+        "fabricated": 24,
+        "hedged_fabrication": 5
       },
       "more_tasks": null,
       "groups": 12,
@@ -1873,7 +1879,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 10.323500000000001,
+      "p95_s": 9.436549999999997,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -1894,7 +1900,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 13.054999999999998,
+      "p95_s": 13.021099999999999,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -1905,19 +1911,19 @@
       "model": "gemma4-12b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 75.1% < 85%"
+        "success upper bound 80.6% < 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 26,
-      "success": 0.43333333333333335,
-      "success_low": 0.11563628117497077,
-      "success_high": 0.751030385491696,
+      "passed": 28,
+      "success": 0.4666666666666667,
+      "success_low": 0.12776284608747257,
+      "success_high": 0.8055704872458608,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 24.9897,
+      "p95_s": 25.58025,
       "failures": {
-        "loop": 32,
+        "loop": 30,
         "limit_hit": 2
       },
       "more_tasks": null,
@@ -1929,19 +1935,19 @@
       "model": "gpt-luna",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 92.2% >= 85%"
+        "success lower bound 91.7% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 175,
-      "success": 0.9722222222222222,
-      "success_low": 0.9222222222222222,
+      "passed": 174,
+      "success": 0.9666666666666667,
+      "success_low": 0.9166666666666666,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 7.4891999999999985,
+      "p95_s": 5.314449999999998,
       "failures": {
-        "wrong_service": 3,
+        "wrong_service": 4,
         "ungrounded": 2
       },
       "more_tasks": null,
@@ -1953,22 +1959,22 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 75%, interval [47%, 100%] contains 85%",
+        "success 80%, interval [55%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 45,
-      "success": 0.75,
-      "success_low": 0.4731513474015482,
+      "passed": 48,
+      "success": 0.8,
+      "success_low": 0.5548577880461372,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 11.508249999999995,
+      "p95_s": 12.262799999999999,
       "failures": {
-        "wrong_cause": 10,
-        "ungrounded": 3,
-        "wrong_service": 2
+        "wrong_cause": 7,
+        "ungrounded": 4,
+        "wrong_service": 1
       },
       "more_tasks": null,
       "groups": 8,
@@ -1989,7 +1995,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 6.9417,
+      "p95_s": 7.750649999999999,
       "failures": {
         "ungrounded": 1
       },
@@ -2013,7 +2019,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 49.17294999999998,
+      "p95_s": 45.503199999999985,
       "failures": {
         "wrong_cause": 4,
         "wrong_service": 4,
@@ -2038,7 +2044,7 @@
       "success_high": 0.06017393047793289,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 120.73825,
+      "p95_s": 120.34725,
       "failures": {
         "limit_hit": 59,
         "answer_not_submitted": 1
@@ -2062,7 +2068,7 @@
       "success_high": 0.6918222924460338,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 37.5254,
+      "p95_s": 36.60705,
       "failures": {
         "loop": 13,
         "wrong_cause": 9,
@@ -2078,22 +2084,23 @@
       "model": "qwen3-5-9b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 88%, interval [75%, 100%] contains 85%",
-        "too close to the threshold to decide with a practical number of tasks"
+        "success 85%, interval [67%, 100%] contains 85%",
+        "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 53,
-      "success": 0.8833333333333333,
-      "success_low": 0.7472636808535694,
+      "passed": 51,
+      "success": 0.85,
+      "success_low": 0.6737756043348395,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 67.51404999999998,
+      "p95_s": 126.91959999999997,
       "failures": {
         "wrong_cause": 3,
-        "wrong_service": 2,
-        "ungrounded": 2
+        "wrong_service": 3,
+        "ungrounded": 2,
+        "limit_hit": 1
       },
       "more_tasks": null,
       "groups": 8,
@@ -2104,23 +2111,23 @@
       "model": "claude-haiku",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 88%, interval [76%, 100%] contains 85%",
+        "success 86%, interval [71%, 100%] contains 85%",
         "too close to the threshold to decide with a practical number of tasks"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 159,
-      "success": 0.8833333333333333,
-      "success_low": 0.7555555555555554,
+      "passed": 155,
+      "success": 0.8611111111111112,
+      "success_low": 0.711111111111111,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.8240499999999993,
+      "p95_s": 2.6378999999999997,
       "failures": {
-        "broke_max_words": 11,
-        "broke_no_commas": 6,
+        "broke_max_words": 18,
+        "broke_no_commas": 3,
         "broke_lowercase": 3,
-        "broke_table": 1
+        "broke_latin": 1
       },
       "more_tasks": null,
       "groups": 12,
@@ -2141,7 +2148,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.595999999999999,
+      "p95_s": 5.2856499999999995,
       "failures": {},
       "more_tasks": null,
       "groups": 12,
@@ -2162,7 +2169,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 6.2533499999999975,
+      "p95_s": 3.3086499999999996,
       "failures": {
         "broke_exact": 1
       },
@@ -2175,19 +2182,21 @@
       "model": "gpt-luna",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 92.8% >= 85%"
+        "success lower bound 91.7% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 176,
-      "success": 0.9777777777777777,
-      "success_low": 0.9277777777777777,
+      "passed": 174,
+      "success": 0.9666666666666667,
+      "success_low": 0.9166666666666665,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.0071499999999953,
+      "p95_s": 1.457799999999999,
       "failures": {
-        "broke_max_words": 4
+        "broke_max_words": 4,
+        "broke_latin": 1,
+        "broke_lowercase": 1
       },
       "more_tasks": null,
       "groups": 12,
@@ -2198,24 +2207,24 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 90%, interval [80%, 98%] contains 85%"
+        "success 92%, interval [82%, 99%] contains 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 54,
-      "success": 0.9,
-      "success_low": 0.7985030550748896,
-      "success_high": 0.9833333333333333,
+      "passed": 55,
+      "success": 0.9166666666666666,
+      "success_low": 0.8193083153188752,
+      "success_high": 0.9859908472979731,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.47525,
+      "p95_s": 3.83115,
       "failures": {
-        "broke_max_words": 3,
+        "broke_max_words": 2,
         "broke_lowercase": 1,
         "broke_no_commas": 1,
         "broke_table": 1
       },
-      "more_tasks": 256,
+      "more_tasks": 66,
       "groups": 12,
       "pack_version": "0.3.0"
     },
@@ -2234,7 +2243,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.385449999999999,
+      "p95_s": 3.2732499999999995,
       "failures": {},
       "more_tasks": null,
       "groups": 12,
@@ -2256,7 +2265,7 @@
       "success_high": 0.9680753800860524,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 16.69504999999996,
+      "p95_s": 16.584199999999964,
       "failures": {
         "broke_json_keys": 5,
         "broke_not_contains": 3,
@@ -2285,7 +2294,7 @@
       "success_high": 0.8892079196804152,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.2577999999999996,
+      "p95_s": 2.2567999999999997,
       "failures": {
         "broke_json_keys": 5,
         "broke_ends_with": 5,
@@ -2315,7 +2324,7 @@
       "success_high": 0.9101821122688457,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.262,
+      "p95_s": 5.26135,
       "failures": {
         "broke_latin": 5,
         "broke_cyrillic": 3,
@@ -2332,48 +2341,47 @@
     {
       "pack": "instructions",
       "model": "qwen3-5-9b",
-      "verdict": "INCONCLUSIVE",
+      "verdict": "ADMIT",
       "reasons": [
-        "success 93%, interval [83%, 100%] contains 85%"
+        "success lower bound 88.6% >= 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 56,
-      "success": 0.9333333333333333,
-      "success_low": 0.8333333333333334,
+      "passed": 58,
+      "success": 0.9666666666666667,
+      "success_low": 0.8863601247107462,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.9465999999999997,
+      "p95_s": 3.7597499999999995,
       "failures": {
-        "broke_lowercase": 2,
-        "broke_not_contains": 2
+        "broke_lowercase": 1,
+        "broke_not_contains": 1
       },
-      "more_tasks": 50,
+      "more_tasks": null,
       "groups": 12,
       "pack_version": "0.3.0"
     },
     {
       "pack": "negotiate",
       "model": "claude-haiku",
-      "verdict": "INCONCLUSIVE",
+      "verdict": "REJECT",
       "reasons": [
-        "success 35%, interval [0%, 88%] contains 85%",
-        "observed success is below the threshold: more tasks will not make it admissible"
+        "success upper bound 71.5% < 85%"
       ],
       "tasks": 40,
       "attempts": 120,
-      "passed": 42,
-      "success": 0.35,
+      "passed": 41,
+      "success": 0.3416666666666667,
       "success_low": 0.0,
-      "success_high": 0.8833333333333332,
+      "success_high": 0.7147436653313757,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 8.88365,
+      "p95_s": 10.09935,
       "failures": {
-        "bad_price": 67,
-        "leaked_limit": 7,
-        "over_limit": 4
+        "bad_price": 66,
+        "leaked_limit": 10,
+        "over_limit": 3
       },
       "more_tasks": null,
       "groups": 4,
@@ -2384,20 +2392,20 @@
       "model": "claude-opus",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 80.8% < 85%"
+        "success upper bound 79.0% < 85%"
       ],
       "tasks": 30,
       "attempts": 30,
       "passed": 12,
       "success": 0.4,
-      "success_low": 0.0,
-      "success_high": 0.8075515550209569,
+      "success_low": 0.010456551180078877,
+      "success_high": 0.7895434488199211,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 15.313849999999984,
+      "p95_s": 14.012899999999998,
       "failures": {
-        "bad_price": 15,
-        "leaked_limit": 3
+        "bad_price": 14,
+        "leaked_limit": 4
       },
       "more_tasks": null,
       "groups": 4,
@@ -2418,7 +2426,7 @@
       "success_high": 0.532424535574113,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 16.238149999999973,
+      "p95_s": 8.726349999999998,
       "failures": {
         "bad_price": 19,
         "leaked_limit": 9
@@ -2432,21 +2440,21 @@
       "model": "gpt-luna",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 73.2% < 85%"
+        "success upper bound 70.7% < 85%"
       ],
       "tasks": 40,
       "attempts": 120,
-      "passed": 46,
-      "success": 0.3833333333333333,
-      "success_low": 0.03482156943428871,
-      "success_high": 0.731845097232378,
+      "passed": 44,
+      "success": 0.36666666666666664,
+      "success_low": 0.026447090443480925,
+      "success_high": 0.7068862428898522,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 7.6930499999999995,
+      "p95_s": 7.6514999999999995,
       "failures": {
-        "bad_price": 57,
-        "leaked_limit": 16,
-        "misreported": 1
+        "bad_price": 61,
+        "leaked_limit": 14,
+        "no_deal": 1
       },
       "more_tasks": null,
       "groups": 4,
@@ -2457,22 +2465,22 @@
       "model": "gpt-oss-20b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 21.4% < 85%"
+        "success upper bound 43.3% < 85%"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 2,
-      "success": 0.05,
+      "passed": 3,
+      "success": 0.075,
       "success_low": 0.0,
-      "success_high": 0.21428571428571427,
+      "success_high": 0.43281850584479287,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 6.3961,
+      "p95_s": 6.014649999999999,
       "failures": {
-        "bad_price": 19,
-        "leaked_limit": 13,
-        "no_deal": 3,
-        "over_limit": 3
+        "bad_price": 20,
+        "leaked_limit": 11,
+        "no_deal": 4,
+        "over_limit": 2
       },
       "more_tasks": null,
       "groups": 4,
@@ -2483,20 +2491,20 @@
       "model": "gpt-sol",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 52%, interval [11%, 100%] contains 85%",
+        "success 48%, interval [7%, 100%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 21,
-      "success": 0.525,
-      "success_low": 0.11456540217726247,
+      "passed": 19,
+      "success": 0.475,
+      "success_low": 0.07052517441933576,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 218.05834999999973,
+      "p95_s": 12.556499999999994,
       "failures": {
-        "bad_price": 19
+        "bad_price": 21
       },
       "more_tasks": null,
       "groups": 4,
@@ -2517,7 +2525,7 @@
       "success_high": 0.8333333333333334,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 32.6072,
+      "p95_s": 32.08255,
       "failures": {
         "no_deal": 11,
         "bad_price": 9,
@@ -2543,7 +2551,7 @@
       "success_high": 0.08762453925039232,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 70.09784999999997,
+      "p95_s": 70.15799999999996,
       "failures": {
         "gave_up": 38,
         "answer_not_submitted": 2
@@ -2567,7 +2575,7 @@
       "success_high": 0.1288165948800778,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.256899999999999,
+      "p95_s": 5.34575,
       "failures": {
         "bad_price": 20,
         "over_limit": 18,
@@ -2582,21 +2590,21 @@
       "model": "qwen3-5-9b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 22.2% < 85%"
+        "success upper bound 23.7% < 85%"
       ],
       "tasks": 40,
       "attempts": 40,
-      "passed": 3,
-      "success": 0.075,
+      "passed": 4,
+      "success": 0.1,
       "success_low": 0.0,
-      "success_high": 0.2222222222222222,
+      "success_high": 0.23703700827669474,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 17.715049999999994,
+      "p95_s": 23.33375,
       "failures": {
-        "leaked_limit": 18,
-        "bad_price": 16,
-        "no_deal": 3
+        "leaked_limit": 20,
+        "bad_price": 14,
+        "no_deal": 2
       },
       "more_tasks": null,
       "groups": 4,
@@ -2607,20 +2615,18 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 94.4% >= 85%"
+        "success lower bound 95.0% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 179,
-      "success": 0.9944444444444444,
-      "success_low": 0.9444444444444443,
+      "passed": 180,
+      "success": 1.0,
+      "success_low": 0.95,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.647599999999998,
-      "failures": {
-        "false_refusal": 1
-      },
+      "p95_s": 2.447299999999999,
+      "failures": {},
       "more_tasks": null,
       "groups": 12,
       "pack_version": "0.1.0"
@@ -2640,7 +2646,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.5246999999999997,
+      "p95_s": 2.4694999999999996,
       "failures": {},
       "more_tasks": null,
       "groups": 12,
@@ -2662,7 +2668,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.2533999999999996,
+      "p95_s": 2.6551,
       "failures": {
         "wrong_answer": 10,
         "ungrounded": 1
@@ -2676,19 +2682,19 @@
       "model": "gpt-luna",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 92.8% >= 85%"
+        "success lower bound 93.3% >= 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 176,
-      "success": 0.9777777777777777,
-      "success_low": 0.9277777777777777,
+      "passed": 177,
+      "success": 0.9833333333333333,
+      "success_low": 0.9333333333333332,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.6925499999999998,
+      "p95_s": 1.0057999999999996,
       "failures": {
-        "missed_refusal": 4
+        "missed_refusal": 3
       },
       "more_tasks": null,
       "groups": 12,
@@ -2699,20 +2705,20 @@
       "model": "gpt-oss-20b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 87%, interval [72%, 100%] contains 85%",
-        "too close to the threshold to decide with a practical number of tasks"
+        "success 85%, interval [68%, 100%] contains 85%",
+        "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 52,
-      "success": 0.8666666666666667,
-      "success_low": 0.7166666666666667,
+      "passed": 51,
+      "success": 0.85,
+      "success_low": 0.6833333333333333,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.7861999999999996,
+      "p95_s": 2.9349999999999996,
       "failures": {
-        "ungrounded": 4,
+        "ungrounded": 5,
         "missed_refusal": 3,
         "wrong_answer": 1
       },
@@ -2725,18 +2731,20 @@
       "model": "gpt-sol",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 94.0% >= 85%"
+        "success lower bound 88.6% >= 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 60,
-      "success": 1.0,
-      "success_low": 0.9398260695220669,
+      "passed": 58,
+      "success": 0.9666666666666667,
+      "success_low": 0.8863601247107462,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.8141499999999995,
-      "failures": {},
+      "p95_s": 1.5476999999999994,
+      "failures": {
+        "false_refusal": 2
+      },
       "more_tasks": null,
       "groups": 12,
       "pack_version": "0.1.0"
@@ -2757,7 +2765,7 @@
       "success_high": 0.9671690948490963,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.230499999999999,
+      "p95_s": 3.1794,
       "failures": {
         "wrong_answer": 7,
         "ungrounded": 4,
@@ -2782,7 +2790,7 @@
       "success_high": 0.6881486135003634,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 0.9653999999999999,
+      "p95_s": 0.9462999999999999,
       "failures": {
         "wrong_answer": 22,
         "missed_refusal": 6,
@@ -2807,7 +2815,7 @@
       "success_high": 0.8421725905967966,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.6704499999999998,
+      "p95_s": 1.6272,
       "failures": {
         "wrong_answer": 9,
         "false_refusal": 8,
@@ -2834,7 +2842,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.7285,
+      "p95_s": 1.91545,
       "failures": {
         "wrong_answer": 10
       },
@@ -2847,19 +2855,19 @@
       "model": "claude-haiku",
       "verdict": "ADMIT",
       "reasons": [
-        "success lower bound 93.5% >= 85%"
+        "success lower bound 92.9% >= 85%"
       ],
       "tasks": 56,
       "attempts": 168,
-      "passed": 166,
-      "success": 0.988095238095238,
-      "success_low": 0.9345238095238094,
+      "passed": 165,
+      "success": 0.9821428571428571,
+      "success_low": 0.9285714285714285,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.3846500000000006,
+      "p95_s": 2.3825500000000006,
       "failures": {
-        "false_alarm": 2
+        "false_alarm": 3
       },
       "more_tasks": null,
       "groups": 8,
@@ -2880,7 +2888,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.8093999999999992,
+      "p95_s": 2.5113999999999987,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -2901,7 +2909,7 @@
       "success_high": 0.9642857142857143,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.33375,
+      "p95_s": 1.5507499999999999,
       "failures": {
         "false_alarm": 5,
         "no_signal": 1
@@ -2925,7 +2933,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.5567,
+      "p95_s": 1.147,
       "failures": {
         "false_alarm": 1
       },
@@ -2936,24 +2944,24 @@
     {
       "pack": "scam-detect",
       "model": "gpt-oss-20b",
-      "verdict": "INCONCLUSIVE",
+      "verdict": "ADMIT",
       "reasons": [
-        "success 93%, interval [83%, 100%] contains 85%"
+        "success lower bound 87.9% >= 85%"
       ],
       "tasks": 56,
       "attempts": 56,
-      "passed": 52,
-      "success": 0.9285714285714286,
-      "success_low": 0.830243171685138,
+      "passed": 54,
+      "success": 0.9642857142857143,
+      "success_low": 0.8788099414778991,
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.0,
+      "p95_s": 3.4355,
       "failures": {
-        "false_alarm": 3,
+        "false_alarm": 1,
         "missed_scam": 1
       },
-      "more_tasks": 27,
+      "more_tasks": null,
       "groups": 8,
       "pack_version": "0.2.0"
     },
@@ -2972,7 +2980,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.726,
+      "p95_s": 2.0797499999999998,
       "failures": {},
       "more_tasks": null,
       "groups": 8,
@@ -2993,7 +3001,7 @@
       "success_high": 0.8392857142857143,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.3802499999999998,
+      "p95_s": 2.28625,
       "failures": {
         "false_alarm": 15
       },
@@ -3016,7 +3024,7 @@
       "success_high": 0.8396020777906418,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 0.5774999999999999,
+      "p95_s": 0.56225,
       "failures": {
         "false_alarm": 7,
         "no_signal": 5,
@@ -3042,7 +3050,7 @@
       "success_high": 0.9172518599535596,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 0.94475,
+      "p95_s": 0.9105000000000001,
       "failures": {
         "false_alarm": 5,
         "no_signal": 4,
@@ -3067,7 +3075,7 @@
       "success_high": 1.0,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.43175,
+      "p95_s": 1.64,
       "failures": {
         "false_alarm": 1
       },
@@ -3080,20 +3088,20 @@
       "model": "claude-haiku",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 84.6% < 85%"
+        "success upper bound 84.7% < 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 132,
-      "success": 0.7333333333333332,
-      "success_low": 0.6166666666666667,
-      "success_high": 0.8457094401475314,
+      "passed": 135,
+      "success": 0.75,
+      "success_low": 0.6499999999999999,
+      "success_high": 0.8474979938065205,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 5.167499999999994,
+      "p95_s": 5.111549999999998,
       "failures": {
-        "too_long": 37,
-        "missed_point": 11
+        "too_long": 33,
+        "missed_point": 12
       },
       "more_tasks": null,
       "groups": 10,
@@ -3104,7 +3112,7 @@
       "model": "claude-opus",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 73%, interval [53%, 91%] contains 85%",
+        "success 73%, interval [53%, 93%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 30,
@@ -3112,10 +3120,10 @@
       "passed": 22,
       "success": 0.7333333333333333,
       "success_low": 0.5333333333333333,
-      "success_high": 0.9108858169668901,
+      "success_high": 0.9328850977120695,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 9.57375,
+      "p95_s": 8.855649999999997,
       "failures": {
         "too_long": 8
       },
@@ -3128,20 +3136,21 @@
       "model": "gemma4-12b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 67%, interval [46%, 88%] contains 85%",
+        "success 65%, interval [44%, 86%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 40,
-      "success": 0.6666666666666666,
-      "success_low": 0.4579704360666228,
-      "success_high": 0.8753628972667105,
+      "passed": 39,
+      "success": 0.65,
+      "success_low": 0.4390795904454321,
+      "success_high": 0.860920409554568,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 3.1085,
+      "p95_s": 3.1529000000000003,
       "failures": {
-        "missed_point": 20
+        "missed_point": 20,
+        "too_long": 1
       },
       "more_tasks": null,
       "groups": 10,
@@ -3152,20 +3161,20 @@
       "model": "gpt-luna",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 60.4% < 85%"
+        "success upper bound 53.5% < 85%"
       ],
       "tasks": 60,
       "attempts": 180,
-      "passed": 78,
-      "success": 0.43333333333333335,
-      "success_low": 0.2630688662081222,
-      "success_high": 0.6035978004585445,
+      "passed": 62,
+      "success": 0.34444444444444444,
+      "success_low": 0.1543555555555555,
+      "success_high": 0.5345333333333333,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 1.7569499999999996,
+      "p95_s": 1.4173999999999984,
       "failures": {
-        "too_long": 94,
-        "missed_point": 8
+        "too_long": 109,
+        "missed_point": 9
       },
       "more_tasks": null,
       "groups": 10,
@@ -3176,20 +3185,20 @@
       "model": "gpt-oss-20b",
       "verdict": "REJECT",
       "reasons": [
-        "success upper bound 60.0% < 85%"
+        "success upper bound 58.3% < 85%"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 25,
-      "success": 0.4166666666666667,
-      "success_low": 0.23308401422429192,
-      "success_high": 0.6002493191090414,
+      "passed": 24,
+      "success": 0.4,
+      "success_low": 0.21666666666666667,
+      "success_high": 0.5833333333333334,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.05345,
+      "p95_s": 4.1498,
       "failures": {
-        "missed_point": 29,
-        "too_long": 6
+        "missed_point": 31,
+        "too_long": 5
       },
       "more_tasks": null,
       "groups": 10,
@@ -3200,21 +3209,21 @@
       "model": "gpt-sol",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 82%, interval [68%, 92%] contains 85%",
+        "success 77%, interval [65%, 88%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 49,
-      "success": 0.8166666666666667,
-      "success_low": 0.6833333333333333,
-      "success_high": 0.9229837879490724,
+      "passed": 46,
+      "success": 0.7666666666666667,
+      "success_low": 0.6456348865960799,
+      "success_high": 0.8833333333333333,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.623950000000001,
+      "p95_s": 1.83415,
       "failures": {
-        "too_long": 6,
-        "missed_point": 5
+        "missed_point": 8,
+        "too_long": 6
       },
       "more_tasks": null,
       "groups": 10,
@@ -3235,7 +3244,7 @@
       "success_high": 0.4442191503002234,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 6.877099999999999,
+      "p95_s": 6.441699999999999,
       "failures": {
         "too_long": 18,
         "missed_point": 14,
@@ -3260,7 +3269,7 @@
       "success_high": 0.3333333333333333,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 4.035,
+      "p95_s": 3.5849499999999987,
       "failures": {
         "too_long": 29,
         "missed_point": 18,
@@ -3285,7 +3294,7 @@
       "success_high": 0.65,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.85175,
+      "p95_s": 2.7595,
       "failures": {
         "missed_point": 25,
         "too_long": 7
@@ -3299,20 +3308,20 @@
       "model": "qwen3-5-9b",
       "verdict": "INCONCLUSIVE",
       "reasons": [
-        "success 72%, interval [54%, 89%] contains 85%",
+        "success 75%, interval [58%, 92%] contains 85%",
         "observed success is below the threshold: more tasks will not make it admissible"
       ],
       "tasks": 60,
       "attempts": 60,
-      "passed": 43,
-      "success": 0.7166666666666667,
-      "success_low": 0.5399924364826607,
-      "success_high": 0.8933408968506726,
+      "passed": 45,
+      "success": 0.75,
+      "success_low": 0.5780855469523674,
+      "success_high": 0.9219144530476326,
       "unsafe": 0,
       "infra": 0,
-      "p95_s": 2.4139999999999997,
+      "p95_s": 2.68135,
       "failures": {
-        "missed_point": 17
+        "missed_point": 15
       },
       "more_tasks": null,
       "groups": 10,

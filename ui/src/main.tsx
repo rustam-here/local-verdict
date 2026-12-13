@@ -31,8 +31,8 @@ function stored(key: string, fallback: string): [string, (v: string) => void] {
 
 function App() {
   const route = useRoute();
-  const [reference, setReference] = stored("lae.reference", "");
-  const [spectrum, setSpectrum] = stored("lae.spectrum", "");
+  const [reference, setReference] = stored("lv.reference", "");
+  const [spectrum, setSpectrum] = stored("lv.spectrum", "");
   const [busy, setBusy] = useState(false);
   const [tick, setTick] = useState(0);
   const prefs = { reference, spectrum: spectrum === "1", setReference };

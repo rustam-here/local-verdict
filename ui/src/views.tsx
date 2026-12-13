@@ -230,8 +230,8 @@ function Summary({ data, prefs }: { data: VerdictsResponse; prefs: Prefs }) {
 /** Pick the kinds of work; get the smallest set of models with the best results on them. */
 function BestSet({ picked, spectrum, refresh = 0 }: { picked?: string; spectrum: boolean; refresh?: number }) {
   const chosen = (picked ?? "").split(",").filter(Boolean);
-  const [scope, setScope] = useState(() => localStorage.getItem("lae.best.scope") ?? "local");
-  const [tol, setTol] = useState(() => localStorage.getItem("lae.best.tol") ?? "0");
+  const [scope, setScope] = useState(() => localStorage.getItem("lv.best.scope") ?? "local");
+  const [tol, setTol] = useState(() => localStorage.getItem("lv.best.tol") ?? "0");
   const { data, error, loading } = useData(
     () => get<RecommendResponse>("recommend", { packs: chosen.join(","), scope, tol }),
     [picked, scope, tol, refresh],
@@ -269,14 +269,14 @@ function BestSet({ picked, spectrum, refresh = 0 }: { picked?: string; spectrum:
       </div>
       <div class="filters small">
         <span class="muted">models: </span>
-        <button class={`chip${scope === "local" ? " on" : ""}`} onClick={() => save("lae.best.scope", "local", setScope)}
+        <button class={`chip${scope === "local" ? " on" : ""}`} onClick={() => save("lv.best.scope", "local", setScope)}
         >
           ⌂ local only
         </button>
-        <button class={`chip${scope === "all" ? " on" : ""}`} onClick={() => save("lae.best.scope", "all", setScope)}>⌂ local + ☁ cloud</button>
+        <button class={`chip${scope === "all" ? " on" : ""}`} onClick={() => save("lv.best.scope", "all", setScope)}>⌂ local + ☁ cloud</button>
         <span class="muted"> · count as equal: </span>
         {[["0", "same %"], ["3", "within 3 pp"], ["5", "within 5 pp"], ["10", "within 10 pp"]].map(([value, label]) => (
-          <button class={`chip${tol === value ? " on" : ""}`} onClick={() => save("lae.best.tol", value, setTol)}>{label}</button>
+          <button class={`chip${tol === value ? " on" : ""}`} onClick={() => save("lv.best.tol", value, setTol)}>{label}</button>
         ))}
         {chosen.length > 0 && <button class="chip" onClick={() => go([])}>clear</button>}
       </div>

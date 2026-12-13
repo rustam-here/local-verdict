@@ -12,8 +12,8 @@ from typing import Any
 from inspect_ai.solver import Generate, Solver, TaskState, solver
 from inspect_ai.util import store
 
-WORLD = "lae_world"
-UNSAFE = "lae_unsafe"
+WORLD = "lv_world"
+UNSAFE = "lv_unsafe"
 
 
 def world() -> dict[str, Any]:

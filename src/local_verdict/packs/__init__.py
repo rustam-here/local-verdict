@@ -148,14 +148,12 @@ class Pack:
                 data = f.read_bytes()
                 if name == "pack.toml":  # category and tags only decide where the pack is shown
                     data = PRESENTATION.sub(b"", data)
-                elif name.endswith(".py"):  # the project was renamed; an import of it is not a change of the pack
-                    data = data.replace(b"local_verdict", b"local_ai_eval")
                 h.update(name.encode() + b"\0" + data)
         return h.hexdigest()[:16]
 
     def _module(self, filename: str):
         module_path = self.path / filename
-        name = f"lae_pack_{self.name.replace('-', '_')}_{module_path.stem}"
+        name = f"lv_pack_{self.name.replace('-', '_')}_{module_path.stem}"
         spec = importlib.util.spec_from_file_location(name, module_path)
         if spec is None or spec.loader is None:
             raise PackError(f"{self.name}: cannot load {module_path}")

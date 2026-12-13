@@ -7,14 +7,18 @@ Office files also get a rendered PDF, used for the vision pack (the document as 
 text pack:   8 file templates x 5 = 40 tasks, the harness converts each file to text.
 vision pack: the same 40 as page images + 3 image-only templates x 5 = 55 tasks, for models with vision.
 
-Expected values are computed here. Binary files are not byte-reproducible (zip timestamps), so `build.py --check`
+Expected values are computed here. Files carry fixed metadata (PDF dates 2000-01-01, Office dates 2026-01-01, zip
+entries 1980-01-01, author local-verdict), so a rebuild on one machine writes the same bytes. `build.py --check`
 compares tasks only; tasks carry the sha256 of each file's converted text, which pins the file content.
+`build.py --rewrite-docs` writes every document again, even when its content is unchanged.
 """
 
 import hashlib
 import json
+import re
 import shutil
 import tempfile
+import zipfile
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -127,6 +131,37 @@ def png_from_pdf(pdf: Path, png: Path) -> None:
     pdf.unlink()
 
 
+OFFICE_DATE = "2026-01-01T00:00:00Z"
+ZIP_TIME = (1980, 1, 1, 0, 0, 0)
+
+
+def normalize_office(path: Path) -> None:
+    """Fixed metadata in an Office file: the libraries stamp the save time (openpyxl rewrites `modified` on save),
+    their template authors and application names, and the current time on every zip entry."""
+    with zipfile.ZipFile(path) as z:
+        entries = [(info, z.read(info.filename)) for info in z.infolist()]
+    with zipfile.ZipFile(path, "w") as z:
+        for info, data in entries:
+            if info.filename == "docProps/core.xml":
+                xml = data.decode("utf-8")
+                xml = re.sub(r"(<dcterms:(created|modified)\b[^>]*>)[^<]*", rf"\g<1>{OFFICE_DATE}", xml)
+                xml = re.sub(r"<dc:creator/>", "<dc:creator></dc:creator>", xml)
+                xml = re.sub(r"(<dc:creator\b[^>]*>)[^<]*(?=</dc:creator>)", r"\g<1>local-verdict", xml)
+                xml = re.sub(r"<cp:lastModifiedBy>[^<]*</cp:lastModifiedBy>", "<cp:lastModifiedBy/>", xml)
+                xml = re.sub(r"<cp:lastPrinted>[^<]*</cp:lastPrinted>", "", xml)
+                data = xml.encode("utf-8")
+            elif info.filename == "docProps/app.xml":
+                xml = re.sub(
+                    r"<Application>[^<]*</Application>", "<Application>local-verdict</Application>", data.decode()
+                )
+                data = xml.encode("utf-8")
+            fixed = zipfile.ZipInfo(info.filename, date_time=ZIP_TIME)
+            fixed.compress_type = zipfile.ZIP_DEFLATED
+            fixed.create_system = 0
+            fixed.external_attr = 0
+            z.writestr(fixed, data)
+
+
 def xlsx_doc(path: Path, sheets: dict[str, list[list]]) -> None:
     from datetime import datetime
 
@@ -140,6 +175,7 @@ def xlsx_doc(path: Path, sheets: dict[str, list[list]]) -> None:
             ws.append(row)
     wb.properties.created = wb.properties.modified = datetime(2026, 1, 1)
     wb.save(str(path))
+    normalize_office(path)
 
 
 def pptx_doc(path: Path, slides: list[tuple[str, list[str], list[list[str]] | None]]) -> None:
@@ -170,6 +206,7 @@ def pptx_doc(path: Path, slides: list[tuple[str, list[str], list[list[str]] | No
                     shape.table.cell(i, j).text = str(value)
     prs.core_properties.created = prs.core_properties.modified = datetime(2026, 1, 1)
     prs.save(str(path))
+    normalize_office(path)
 
 
 def docx_doc(path: Path, title: str, paragraphs: list[str], table: list[list[str]] | None = None) -> None:
@@ -189,6 +226,7 @@ def docx_doc(path: Path, title: str, paragraphs: list[str], table: list[list[str
                 t.cell(i, j).text = str(value)
     doc.core_properties.created = doc.core_properties.modified = datetime(2026, 1, 1)
     doc.save(str(path))
+    normalize_office(path)
 
 
 # ---------------------------------------------------------------- templates: (spec, files) builders
@@ -613,8 +651,8 @@ EXT = {
 
 
 def same_document(old: Path, new: Path) -> bool:
-    """Same content as a model sees it. Office files and PDFs embed creation times, so the bytes of a rebuild
-    always differ; comparing bytes would change the pack fingerprint and hide every earlier result."""
+    """Same content as a model sees it. A file is replaced only when that changes: its bytes are part of the pack
+    fingerprint, so a needless rewrite would hide every earlier result of the pack."""
     from PIL import Image
 
     from local_verdict.documents import to_data_uris, to_text
@@ -633,14 +671,15 @@ def same_document(old: Path, new: Path) -> bool:
     return False
 
 
-def place(new: Path, dest: Path) -> None:
-    """Copy a freshly generated file into a pack only if its content changed."""
-    if not same_document(dest, new):
+def place(new: Path, dest: Path, force: bool = False) -> None:
+    """Copy a freshly generated file into a pack if its content changed, or always with force."""
+    if force or not same_document(dest, new):
         shutil.copyfile(new, dest)
 
 
-def build(write_files: bool = False) -> tuple[list[dict], list[dict]]:
-    """Returns (text tasks, vision tasks). With write_files, (re)writes the files into both packs first.
+def build(write_files: bool = False, force: bool = False) -> tuple[list[dict], list[dict]]:
+    """Returns (text tasks, vision tasks). With write_files, (re)writes the files into both packs first;
+    force rewrites every file, not only changed ones.
 
     Tasks carry the sha256 of each file's converted text, so a changed file shows up in `build.py --check`.
     """
@@ -663,8 +702,8 @@ def build(write_files: bool = False) -> tuple[list[dict], list[dict]]:
                 with tempfile.TemporaryDirectory() as stage:
                     write(Path(stage))
                     if not image_only:
-                        place(Path(stage) / name, folders[TEXT] / name)
-                    place(Path(stage) / render, folders[VISION] / render)
+                        place(Path(stage) / name, folders[TEXT] / name, force)
+                    place(Path(stage) / render, folders[VISION] / render, force)
             prompt = INSTR.format(keys=", ".join(truth)) + (
                 f"\nWhat each key means: {question[0]}." if question else ""
             )

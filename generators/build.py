@@ -2,6 +2,7 @@
 
 python generators/build.py          # write packs/*/tasks.jsonl and packs/AUDIT.md
 python generators/build.py --check  # fail if the committed files differ from what the generators produce
+python generators/build.py --rewrite-docs  # also write every extract-docs document again, changed or not
 """
 
 import json
@@ -30,7 +31,7 @@ _DOCS: dict[bool, tuple[list[dict], list[dict]]] = {}
 def docs(write: bool) -> tuple[list[dict], list[dict]]:
     """extract-docs builds both packs at once; files are written only by a normal build, never by --check."""
     if write not in _DOCS:
-        _DOCS[write] = extract_docs.build(write_files=write)
+        _DOCS[write] = extract_docs.build(write_files=write, force=write and "--rewrite-docs" in sys.argv)
     return _DOCS[write]
 
 

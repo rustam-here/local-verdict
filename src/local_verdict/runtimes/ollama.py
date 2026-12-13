@@ -60,7 +60,7 @@ def http_transport(base: str, timeout: float = 900) -> Transport:
 
 def derived_name(model: str, context: int) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
-    return f"lae-{slug}-ctx{context}"
+    return f"lv-{slug}-ctx{context}"
 
 
 def effort_for(thinking: str) -> str | None:

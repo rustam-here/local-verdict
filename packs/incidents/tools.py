@@ -292,7 +292,7 @@ def incident_grader() -> Scorer:
             return result("wrong_cause", json.dumps(answer)[:300])
         if want["cause"] != "no_incident":
             evidence = _norm(answer.get("evidence", ""))
-            observable = _norm(everything(state.store.get("lae_world") or {}))
+            observable = _norm(everything(state.store.get("lv_world") or {}))
             if len(evidence) < 8 or evidence not in observable or not any(m in evidence for m in want["markers"]):
                 return result("ungrounded", f"evidence not quoted from tool output: {evidence[:150]}")
         return result(None, json.dumps(answer)[:300])

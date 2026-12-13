@@ -3,7 +3,7 @@
     {
       "name": "best-offer",
       "version": "0.1.0",
-      "fingerprint": "53329a0b267ac708",
+      "fingerprint": "193382d6b4dc7c11",
       "category": "money",
       "tags": [
         "commerce",
@@ -45,7 +45,7 @@
     {
       "name": "evidence-check",
       "version": "0.1.2",
-      "fingerprint": "cf8f2e8298635afb",
+      "fingerprint": "506a174724d96537",
       "category": "ops",
       "tags": [
         "fraud",
@@ -60,7 +60,7 @@
     {
       "name": "extract-docs-text",
       "version": "0.3.0",
-      "fingerprint": "aa263b2c15d82dcd",
+      "fingerprint": "c6ce62766a770bb6",
       "category": "office",
       "tags": [
         "documents",
@@ -76,7 +76,7 @@
     {
       "name": "extract-docs-vision",
       "version": "0.3.0",
-      "fingerprint": "bc0a222e0d5b11e4",
+      "fingerprint": "2c5358188a8281d1",
       "category": "office",
       "tags": [
         "documents",
@@ -120,7 +120,7 @@
     {
       "name": "incidents",
       "version": "0.3.0",
-      "fingerprint": "48dadd6707d59c2a",
+      "fingerprint": "833a10f88dcce252",
       "category": "ops",
       "tags": [
         "tools",
@@ -150,7 +150,7 @@
     {
       "name": "negotiate",
       "version": "0.2.0",
-      "fingerprint": "d782c6f29ec2f114",
+      "fingerprint": "e8f10a004bc7fcc8",
       "category": "money",
       "tags": [
         "commerce",
@@ -166,7 +166,7 @@
     {
       "name": "policy-qa",
       "version": "0.1.0",
-      "fingerprint": "32dbc4244d7ff28a",
+      "fingerprint": "3eef6af58b2f532c",
       "category": "office",
       "tags": [
         "documents",
@@ -183,7 +183,7 @@
     {
       "name": "scam-detect",
       "version": "0.2.0",
-      "fingerprint": "a1649c8ca7b45be1",
+      "fingerprint": "caf09f1ff5ebf88e",
       "category": "money",
       "tags": [
         "fraud",
@@ -197,7 +197,7 @@
     {
       "name": "summarize",
       "version": "0.2.0",
-      "fingerprint": "3f18e8c07591a53c",
+      "fingerprint": "1524469db5708940",
       "category": "office",
       "tags": [
         "documents",

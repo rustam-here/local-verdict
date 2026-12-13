@@ -43,7 +43,7 @@ def test_suspect_truncation(seen, chars, expected):
 def _score(scorer, output: ModelOutput, target: str, prompt: str = "q"):
     task = Task(dataset=[Sample(id="s", input=prompt, target=target)], solver=generate(), scorer=scorer)
     log = inspect_eval(
-        task, model=get_model("mockllm/model", custom_outputs=[output]), display="none", log_dir=".lae-test-logs"
+        task, model=get_model("mockllm/model", custom_outputs=[output]), display="none", log_dir=".lv-test-logs"
     )[0]
     return next(iter(log.samples[0].scores.values()))
 

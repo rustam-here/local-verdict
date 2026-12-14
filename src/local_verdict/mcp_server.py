@@ -1,4 +1,4 @@
-"""MCP server: lets an agent ask which model to trust for which kind of work, from measured verdicts.
+"""MCP server: lets an agent ask which model to trust for which type of work, from measured verdicts.
 
 `local-verdict mcp` speaks MCP over stdio, so a client (Claude Code, Claude Desktop, VS Code, Cursor...) starts it on
 the same machine; nothing listens on the network. Read-only: it never starts runs.
@@ -7,8 +7,8 @@ Data comes from the local run history (the same rules as the UI: full runs, curr
 results it falls back to the newest published snapshot in `results/` (written by `local-verdict export`); then
 verdicts are against the absolute threshold only, and failure examples are not available.
 
-The tools return Markdown so any client can show them. A typical agent flow: `list_packs` to map a kind of work to
-packs, then `recommend_model` (one kind of work) or `best_set` (a mix), then `show_failures` to see the evidence.
+The tools return Markdown so any client can show them. A typical agent flow: `list_packs` to map a type of work to
+packs, then `recommend_model` (one type of work) or `best_set` (a mix), then `show_failures` to see the evidence.
 """
 
 import json
@@ -29,8 +29,8 @@ packs graded by code. Verdicts: ADMIT = good enough with confidence; REJECT = cl
 cannot tell yet (common with 40-60 tasks); REFERENCE = the model others are compared with.
 
 How to choose models for a job:
-1. list_packs: find the packs that match the kinds of work (each pack is one class of tasks).
-2. recommend_model for one kind of work, or best_set for a mix of work (the smallest set of models that covers it).
+1. list_packs: find the packs that match the types of work (each pack is one type of work).
+2. recommend_model for one type of work, or best_set for a mix of work (the smallest set of models that covers it).
    local_only=true keeps everything on this machine (needed for private data).
 3. show_failures for the chosen model and pack, to see how it fails before relying on it.
 Only ADMIT is a measured yes. Quote verdicts with their counts and intervals; differences of a few points are noise."""
@@ -227,8 +227,8 @@ def build(source: LiveSource | SnapshotSource) -> MCPServer:
 
     @server.tool(annotations=READ_ONLY, structured_output=False)
     def list_packs() -> str:
-        """The task packs (classes of work) with results: category, tags, number of tasks and what each measures.
-        Use it to map a kind of work to pack names before asking for verdicts or recommendations."""
+        """The task packs (types of work) with results: category, tags, number of tasks and what each measures.
+        Use it to map a type of work to pack names before asking for verdicts or recommendations."""
         rows = [
             [
                 p["name"],
@@ -326,7 +326,7 @@ def build(source: LiveSource | SnapshotSource) -> MCPServer:
 
     @server.tool(annotations=READ_ONLY, structured_output=False)
     def recommend_model(pack: str, local_only: bool = True) -> str:
-        """The model to use for one class of work (one pack): the best measured result, its verdict and interval.
+        """The model to use for one type of work (one pack): the best measured result, its verdict and interval.
         local_only=true (default) chooses among local models only, so data stays on this machine."""
         if pack not in known_packs():
             return f"Unknown pack '{pack}'. Use list_packs."

@@ -227,7 +227,7 @@ function Summary({ data, prefs }: { data: VerdictsResponse; prefs: Prefs }) {
   );
 }
 
-/** Pick the kinds of work; get the smallest set of models with the best results on them. */
+/** Pick the types of work; get the smallest set of models with the best results on them. */
 function BestSet({ picked, spectrum, refresh = 0 }: { picked?: string; spectrum: boolean; refresh?: number }) {
   const chosen = (picked ?? "").split(",").filter(Boolean);
   const [scope, setScope] = useState(() => localStorage.getItem("lv.best.scope") ?? "local");

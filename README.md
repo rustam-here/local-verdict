@@ -14,7 +14,7 @@ and cloud models: preparing summaries, extracting data from documents, writing c
 every input, trajectory and grade, and picks the smallest set of models that covers a mix of work.
 
 Author: Rustam Kadyrov · License: Apache-2.0 · Built on [Inspect AI](https://inspect.aisi.org.uk/) ·
-Project page: <https://local-verdict.rustam-here.com> (coming)
+Project page: <https://local-verdict.rustam-here.com>
 
 ![Summary: verdicts by section, local models on the left, cloud references on the right](docs/img/summary.png)
 

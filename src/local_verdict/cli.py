@@ -302,7 +302,7 @@ def export_cmd(out_root, date) -> None:
     help="Serve a results snapshot (a results/ folder or one dated snapshot) instead of the local run history",
 )  # fmt: skip
 def mcp_cmd(snapshot) -> None:
-    """MCP server over stdio: lets an agent pick models for kinds of work from the verdicts (read-only)."""
+    """MCP server over stdio: lets an agent pick models for types of work from the verdicts (read-only)."""
     from . import mcp_server
 
     try:

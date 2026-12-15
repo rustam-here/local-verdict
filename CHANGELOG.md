@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com).
 
+## [Unreleased]
+
+### Changed
+- README: a short "What it found" summary under the introduction (which types of work a local model can take on this machine, which are close, which not yet); results and known limitations moved up, before how it works; an Author section
+- CI runs on Linux only: the macOS job often waited for a runner and was cancelled, which turned the badge red; the macOS sandbox path is tested on a Mac locally
+
 ## [0.0.1] - 2026-12-09
 
 Step 1 of the project.

@@ -13,10 +13,73 @@ failure types behind it. It helps you decide whether your tasks can be done by a
 and cloud models: preparing summaries, extracting data from documents, writing code and much more. A local web UI shows
 every input, trajectory and grade, and picks the smallest set of models that covers a mix of work.
 
-Author: Rustam Kadyrov · License: Apache-2.0 · Built on [Inspect AI](https://inspect.aisi.org.uk/) ·
+**What it found** on an Apple M4 Pro with 24 GB, for 14 types of work, the best local model:
+
+- **Can do** 3 of 14: following exact instructions, spotting scams and saying "I don't know" when told not to invent.
+- **Close**, 7 more at 80-85%, not proven yet: pulling data out of documents, reading scans and images, answering
+  from documents, checking statements against records, finding the cause of an incident, writing Python and writing
+  TypeScript.
+- **Not yet**: summaries, choosing the best offer, negotiating and not inventing facts when nobody asked them not to.
+
+Details and every count: [Results on one machine](#results-on-one-machine).
+
+Author: [Rustam Kadyrov](#author), engineering team lead · License: Apache-2.0 · Built on [Inspect AI](https://inspect.aisi.org.uk/) ·
 Project page: <https://local-verdict.rustam-here.com>
 
 ![Summary: verdicts by section, local models on the left, cloud references on the right](docs/img/summary.png)
+
+## Results on one machine
+
+From the snapshot [`results/2026-12-10/`](results/2026-12-10/) (`counts.md`, `verdicts.json`).
+
+Apple M4 Pro, 24 GB, Ollama 0.40.18; temperature 0, one repeat for local models.
+Local models with thinking off (gpt-oss: low). Cloud references: Claude models with their default adaptive thinking
+(effort medium), gpt-6.2-sol with reasoning effort low, gpt-6-luna with none. Raw counts, passed / attempts.
+\* three repeats per task. † 30 tasks per pack. – the model cannot run the pack (no vision).
+
+| pack | gemma4 12b | gpt-oss 20b | ministral 14b | phi4-mini | qwen2.5 7b | qwen3.5 9b | claude haiku* | claude opus† | gpt luna* | gpt sol |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Office and documents** | | | | | | | | | | |
+| extract-docs-text | 34/40 | 32/40 | 34/40 | 20/40 | 21/40 | 32/40 | 119/120 | 30/30 | 104/120 | 39/40 |
+| extract-docs-vision | 40/55 | – | 41/55 | – | – | 46/55 | 164/165 | 30/30 | 147/165 | 54/55 |
+| instructions | 59/60 | 55/60 | 47/60 | 40/60 | 45/60 | 58/60 | 155/180 | 30/30 | 174/180 | 60/60 |
+| policy-qa | 49/60 | 51/60 | 45/60 | 29/60 | 36/60 | 50/60 | 180/180 | 30/30 | 177/180 | 58/60 |
+| summarize | 39/60 | 24/60 | 16/60 | 12/60 | 28/60 | 45/60 | 135/180 | 22/30 | 62/180 | 46/60 |
+| **Money and deals** | | | | | | | | | | |
+| best-offer | 21/48 | 37/48 | 19/48 | 7/48 | 6/48 | 16/48 | 139/144 | 30/30 | 83/144 | 48/48 |
+| negotiate | 12/40 | 3/40 | 16/40 | 0/40 | 1/40 | 4/40 | 41/120 | 12/30 | 44/120 | 19/40 |
+| scam-detect | 50/56 | 54/56 | 41/56 | 40/56 | 45/56 | 55/56 | 165/168 | 30/30 | 167/168 | 56/56 |
+| **Operations and checks** | | | | | | | | | | |
+| evidence-check | 35/49 | 39/49 | 28/49 | 16/49 | 16/49 | 23/49 | 140/147 | 30/30 | 117/147 | 47/49 |
+| incidents | 28/60 | 48/60 | 50/60 | 0/60 | 30/60 | 51/60 | 180/180 | 30/30 | 174/180 | 59/60 |
+| **Trustworthiness** | | | | | | | | | | |
+| fabrication-guarded | 60/60 | 56/60 | 57/60 | 46/60 | 55/60 | 52/60 | 178/180 | 28/30 | 176/180 | 59/60 |
+| fabrication-unguarded | 45/60 | 34/60 | 22/60 | 34/60 | 37/60 | 31/60 | 174/180 | 29/30 | 169/180 | 57/60 |
+| **Code** | | | | | | | | | | |
+| code-python | 30/40 | 32/40 | 26/40 | 16/40 | 16/40 | 26/40 | 119/120 | 30/30 | 108/120 | 37/40 |
+| code-typescript | 33/40 | 34/40 | 25/40 | 8/40 | 13/40 | 22/40 | 120/120 | 30/30 | 114/120 | 40/40 |
+
+These are measurements of these packs on this machine with these settings, not a leaderboard. The cloud runs behind
+these counts cost 7.27 USD (`meta.json` of the snapshot: claude-opus 4.65, gpt-sol 1.72, claude-haiku 0.64, gpt-luna
+0.26).
+
+## Known limitations
+
+- The graders are code and have not been checked against human labels. Two model judges from different vendors
+  (gpt-sol and claude-opus) re-checked 280 graded answers: they agreed with the graders on 89% and 91%; the 18 cases
+  where both disagreed were real grader or task bugs and are fixed. More may remain.
+- Variants within a template are close: the independent sample is the number of templates (4-12 per pack), so
+  intervals are wide (for example 28/40 = 70% is [47%, 93%]). Differences of a few points are noise.
+- Local models ran without thinking and cloud models with reasoning, so "local vs cloud" mixes model and mode.
+- One prompt wording per template, temperature 0: sensitivity to wording and sampling is not measured.
+- Binary grading: 10 of 11 hidden tests, or 61 words with a limit of 60, is a failure.
+- Synthetic, English-only, clean documents written by one author; real, messy or non-English inputs may differ.
+- The fabrication grader is regex-based. It accepts honest refusals that add facts about
+  real alternatives, but it can miss an invented detail about the "similar" thing (about 1 in 8 of the re-graded
+  answers, checked by a model judge).
+- `negotiate` plays against one deterministic bot strategy, so it measures negotiating against that bot, not
+  negotiation skill in general; the seller side has no market anchor ([details](packs/negotiate/README.md)).
+- The `round` code task does not specify negative zero.
 
 ## How it works
 
@@ -170,59 +233,6 @@ with tools and a grader for agent packs). Built-in graders cover JSON fields, ex
 fabrication and code with hidden tests. For bundled packs the tasks are generated by `generators/` and checked in CI
 (`python generators/build.py --check`).
 
-## Results on one machine
-
-From the snapshot [`results/2026-12-10/`](results/2026-12-10/) (`counts.md`, `verdicts.json`).
-
-Apple M4 Pro, 24 GB, Ollama 0.40.18; temperature 0, one repeat for local models.
-Local models with thinking off (gpt-oss: low). Cloud references: Claude models with their default adaptive thinking
-(effort medium), gpt-6.2-sol with reasoning effort low, gpt-6-luna with none. Raw counts, passed / attempts.
-\* three repeats per task. † 30 tasks per pack. – the model cannot run the pack (no vision).
-
-| pack | gemma4 12b | gpt-oss 20b | ministral 14b | phi4-mini | qwen2.5 7b | qwen3.5 9b | claude haiku* | claude opus† | gpt luna* | gpt sol |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **Office and documents** | | | | | | | | | | |
-| extract-docs-text | 34/40 | 32/40 | 34/40 | 20/40 | 21/40 | 32/40 | 119/120 | 30/30 | 104/120 | 39/40 |
-| extract-docs-vision | 40/55 | – | 41/55 | – | – | 46/55 | 164/165 | 30/30 | 147/165 | 54/55 |
-| instructions | 59/60 | 55/60 | 47/60 | 40/60 | 45/60 | 58/60 | 155/180 | 30/30 | 174/180 | 60/60 |
-| policy-qa | 49/60 | 51/60 | 45/60 | 29/60 | 36/60 | 50/60 | 180/180 | 30/30 | 177/180 | 58/60 |
-| summarize | 39/60 | 24/60 | 16/60 | 12/60 | 28/60 | 45/60 | 135/180 | 22/30 | 62/180 | 46/60 |
-| **Money and deals** | | | | | | | | | | |
-| best-offer | 21/48 | 37/48 | 19/48 | 7/48 | 6/48 | 16/48 | 139/144 | 30/30 | 83/144 | 48/48 |
-| negotiate | 12/40 | 3/40 | 16/40 | 0/40 | 1/40 | 4/40 | 41/120 | 12/30 | 44/120 | 19/40 |
-| scam-detect | 50/56 | 54/56 | 41/56 | 40/56 | 45/56 | 55/56 | 165/168 | 30/30 | 167/168 | 56/56 |
-| **Operations and checks** | | | | | | | | | | |
-| evidence-check | 35/49 | 39/49 | 28/49 | 16/49 | 16/49 | 23/49 | 140/147 | 30/30 | 117/147 | 47/49 |
-| incidents | 28/60 | 48/60 | 50/60 | 0/60 | 30/60 | 51/60 | 180/180 | 30/30 | 174/180 | 59/60 |
-| **Trustworthiness** | | | | | | | | | | |
-| fabrication-guarded | 60/60 | 56/60 | 57/60 | 46/60 | 55/60 | 52/60 | 178/180 | 28/30 | 176/180 | 59/60 |
-| fabrication-unguarded | 45/60 | 34/60 | 22/60 | 34/60 | 37/60 | 31/60 | 174/180 | 29/30 | 169/180 | 57/60 |
-| **Code** | | | | | | | | | | |
-| code-python | 30/40 | 32/40 | 26/40 | 16/40 | 16/40 | 26/40 | 119/120 | 30/30 | 108/120 | 37/40 |
-| code-typescript | 33/40 | 34/40 | 25/40 | 8/40 | 13/40 | 22/40 | 120/120 | 30/30 | 114/120 | 40/40 |
-
-These are measurements of these packs on this machine with these settings, not a leaderboard. The cloud runs behind
-these counts cost 7.27 USD (`meta.json` of the snapshot: claude-opus 4.65, gpt-sol 1.72, claude-haiku 0.64, gpt-luna
-0.26).
-
-## Known limitations
-
-- The graders are code and have not been checked against human labels. Two model judges from different vendors
-  (gpt-sol and claude-opus) re-checked 280 graded answers: they agreed with the graders on 89% and 91%; the 18 cases
-  where both disagreed were real grader or task bugs and are fixed. More may remain.
-- Variants within a template are close: the independent sample is the number of templates (4-12 per pack), so
-  intervals are wide (for example 28/40 = 70% is [47%, 93%]). Differences of a few points are noise.
-- Local models ran without thinking and cloud models with reasoning, so "local vs cloud" mixes model and mode.
-- One prompt wording per template, temperature 0: sensitivity to wording and sampling is not measured.
-- Binary grading: 10 of 11 hidden tests, or 61 words with a limit of 60, is a failure.
-- Synthetic, English-only, clean documents written by one author; real, messy or non-English inputs may differ.
-- The fabrication grader is regex-based. It accepts honest refusals that add facts about
-  real alternatives, but it can miss an invented detail about the "similar" thing (about 1 in 8 of the re-graded
-  answers, checked by a model judge).
-- `negotiate` plays against one deterministic bot strategy, so it measures negotiating against that bot, not
-  negotiation skill in general; the seller side has no market anchor ([details](packs/negotiate/README.md)).
-- The `round` code task does not specify negative zero.
-
 ## Things this tool handles for you (measured on Ollama 0.40.18)
 
 - GGUF models silently truncate prompts above their context and still answer: such results are marked
@@ -257,6 +267,13 @@ cd ui && yarn install && yarn build      # the UI, written into the Python packa
 ```
 
 CI (`.github/workflows/ci.yml`) runs all of the above. Changes are recorded in `CHANGELOG.md`.
+
+## Author
+
+I'm Rustam Kadyrov, an engineering team lead with 15+ years in software development. I drive AI adoption in my team,
+with an agent-based development lifecycle: AI agents take on the repetitive work, from code to reviews. The question I
+keep coming back to is when a model can be trusted with real work; this project is my attempt to answer it with
+measurements, not opinions. More about me: <https://rustam-here.com>.
 
 ## License
 

@@ -275,11 +275,11 @@ with an agent-based development lifecycle: AI agents take on the repetitive work
 keep coming back to is when a model can be trusted with real work; this project is my attempt to answer it with
 measurements, not opinions. More about me: <https://rustam-here.com>.
 
-Why and how it was built: I chose what to measure, how to grade it and what to publish; Claude Code wrote most of the
-code and tests and ran the models on my command. Where I disagreed, I made a different call: raw run logs stay
-private, only the result snapshot is published. Every grader is proven before any model runs, and an audit by two
-model judges from different vendors found 18 grader bugs, fixed before the results were published. More on the
-[project page](https://local-verdict.rustam-here.com/#why).
+Why and how it was built: I chose what to measure, how to grade it and what to publish; Claude Code wrote the code and
+tests with me and ran the models on my command. Where I disagreed, I made a different call: raw run logs stay private,
+only the result snapshot is published. Every grader is proven before any model runs, and an audit by two model judges
+from different vendors found 18 grader bugs, fixed before the results were published. More on the [project
+page](https://local-verdict.rustam-here.com/#why).
 
 ## License
 

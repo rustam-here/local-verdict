@@ -7,6 +7,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Changed
 - README: a short "What it found" summary under the introduction (which types of work a local model can take on this machine, which are close, which not yet); results and known limitations moved up, before how it works; an Author section
 - CI runs on Linux only: the macOS job often waited for a runner and was cancelled, which turned the badge red; the macOS sandbox path is tested on a Mac locally
+- README, Author section: why and how it was built - who decided what, what Claude Code did, how its work was checked; links to the project page
 
 ## [0.0.1] - 2026-12-09
 

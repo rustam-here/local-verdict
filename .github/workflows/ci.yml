@@ -14,9 +14,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        # pull requests: Linux only (fast, 1x minutes); after a merge to main and on a manual run: Linux and macOS
-        # (the macOS sandbox path; macOS minutes count 10x on private repositories)
-        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest", "macos-latest"]') }}
+        # Linux only: macos-latest jobs often waited for a runner and were cancelled, so the badge showed red while
+        # the code was fine. The macOS sandbox path (sandbox-exec) is covered by running the tests on a Mac locally.
+        # The matrix stays so the required check keeps its name "test (ubuntu-latest)".
+        os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.0   # this project publishes exact tags only, no moving v10

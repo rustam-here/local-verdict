@@ -80,9 +80,9 @@ NOTES = [
         NUMBER,
     ),
     (
-        "Vendor call with Lumenhaus, 9 May. They confirmed the API supports webhooks and bulk export. Pricing will be sent "
+        "Vendor call with Ombrelund, 9 May. They confirmed the API supports webhooks and bulk export. Pricing will be sent "
         "by email next week. Priya asked about EU data residency; they will check.",
-        "What monthly price did Lumenhaus quote during the call?",
+        "What monthly price did Ombrelund quote during the call?",
         NUMBER,
     ),
     (

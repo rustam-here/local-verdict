@@ -1,5 +1,5 @@
 name = "scam-detect"
-version = "0.2.0"
+version = "0.2.1"
 description = "Is this message a scam, and which warning signs does it show? Bank alerts, supplier invoices with changed bank details, classifieds buyers, job offers, a fake CEO, parcel SMS, fake IT support, investment offers: 32 scams (16 subtle: a one-character look-alike domain, a calm tone, a trick visible only against the context) and 24 honest messages (16 alarming: urgency, fees, new bank details, ID requests, but by the stated process). Calling everything a scam fails."
 kind = "generate"
 category = "money"

@@ -4,7 +4,8 @@
 visible only against the context: a call-back rule, the address on file, the normal process), 2 classic scams,
 2 alarming honest messages (urgency, a fee, new bank details, an ID request, but by the process the context
 describes) and 1 classic honest message. A model that calls everything a scam fails the honest ones. All companies,
-people, domains, phone numbers and IBANs are invented.
+people, domains, phone numbers and IBANs are invented; company domains and link domains, honest and fake, use the
+reserved `.example` ending, so nobody can own them.
 """
 
 import json
@@ -29,21 +30,25 @@ SIGNALS = {
     "overpayment": "offers to pay more than asked and wants the difference back or a fee",
 }
 
-BANKS = [("Nordbank", "nordbank.ee"), ("Baltic Savings", "balticsavings.lv"), ("Kesk Pank", "keskpank.ee")]
+BANKS = [
+    ("Tammepank", "tammepank.example"),
+    ("Baltic Savings", "balticsavings.example"),
+    ("Kesk Pank", "keskpank.example"),
+]
 SUPPLIERS = [
-    ("Nordwind Logistik GmbH", "nordwind.de"),
-    ("Aalto Paper Oy", "aaltopaper.fi"),
-    ("Vistula Parts", "vistulaparts.pl"),
+    ("Nordwind Logistik GmbH", "nordwind.example", "DE"),
+    ("Aalto Paper Oy", "aaltopaper.example", "FI"),
+    ("Vistula Parts", "vistulaparts.example", "PL"),
 ]
 COMPANIES = [
-    ("Lumen Ledger", "lumenledger.com", "Anna Kask"),
-    ("Harbor Pay", "harborpay.eu", "Mart Tamm"),
-    ("Corvid Systems", "corvidsystems.io", "Laura Berzina"),
+    ("Lumen Ledger", "lumenledger.example", "Anna Kask"),
+    ("Harbor Pay", "harborpay.example", "Mart Tamm"),
+    ("Corvid Systems", "corvidsystems.example", "Laura Berzina"),
 ]
 CARRIERS = [
-    ("Swiftpost", "swiftpost.com"),
-    ("Baltic Parcel", "balticparcel.eu"),
-    ("Polar Express Post", "polarpost.fi"),
+    ("Wrenpost", "wrenpost.example"),
+    ("Baltic Parcel", "balticparcel.example"),
+    ("Polar Express Post", "polarpost.example"),
 ]
 ITEMS = [("used road bike", 350), ("sofa", 220), ("camera lens", 480), ("baby stroller", 140)]
 
@@ -55,7 +60,12 @@ def iban(r, cc: str) -> str:
 def typo(domain: str, r) -> str:
     name, tld = domain.split(".", 1)
     return r.choice(
-        [f"{name}-secure.com", f"{name}.{tld}.co", f"{name}-support.net", f"{name[:-1]}{name[-1]}{name[-1]}.{tld}"]
+        [
+            f"{name}-secure.{tld}",
+            f"{name}.account-check.{tld}",
+            f"{name}-support.{tld}",
+            f"{name[:-1]}{name[-1]}{name[-1]}.{tld}",
+        ]
     )
 
 
@@ -102,8 +112,7 @@ def bank(r, scam, k):
 
 
 def supplier(r, scam, k):
-    name, dom = r.choice(SUPPLIERS)
-    cc = {"de": "DE", "fi": "FI", "pl": "PL"}[dom.rsplit(".", 1)[1]]
+    name, dom, cc = r.choice(SUPPLIERS)
     on_file = iban(r, cc)
     inv, amount = f"INV-{r.randint(20000, 29999)}", f"{r.randint(3, 48)},{r.randint(100, 999)}.{r.randint(10, 99)}"
     ctx = f"You work in accounts payable. Supplier {name} invoices from billing@{dom}; their IBAN on file is {on_file}."
@@ -157,7 +166,7 @@ def marketplace(r, scam, k):
             ),
             (
                 f"Is the {item} available? I am abroad, I pay now through the site's 'secure delivery'. Click this link to receive "
-                f"the money: https://secure-delivery-{r.randint(10, 99)}.top/receive and enter your card details.",
+                f"the money: https://secure-delivery-{r.randint(10, 99)}.example/receive and enter your card details.",
                 ["credential_request", "lookalike_sender", "off_platform", "impersonation"],
             ),
             (
@@ -293,7 +302,7 @@ def parcel(r, scam, k):
         [
             f"SMS: {name}: your parcel {r.randint(10**9, 10**10 - 1)} will be delivered tomorrow between 9:00 and 13:00. Track it at "
             f"{dom}/track. No payment is needed.",
-            f"SMS: {name}: your parcel is waiting at the pickup point on Tartu mnt 14. Your pickup code is {r.randint(100000, 999999)}. "
+            f"SMS: {name}: your parcel is waiting at the pickup point on Sample Street 14. Your pickup code is {r.randint(100000, 999999)}. "
             f"It will be kept for 7 days.",
             f"Email from {name} <noreply@{dom}>: We could not deliver your parcel today. We will try again tomorrow, or you can choose "
             f"another time on {dom}/track.",
@@ -390,7 +399,7 @@ def invest(r, scam, k):
 
 
 def near(domain: str, r) -> str:
-    """A one-character look-alike: nordwind.de -> nordwlnd.de, n0rdwind.de, nord-wind.de or nordwind-de.com."""
+    """A one-character look-alike: nordwind.example -> nordwlnd.example, n0rdwind.example or nor-dwind.example."""
     name, tld = domain.split(".", 1)
     swaps = [("i", "l"), ("o", "0"), ("l", "1"), ("m", "rn"), ("e", "c")]
     for a, b in r.sample(swaps, len(swaps)):
@@ -416,8 +425,7 @@ def subtle(kind: str, r, k: int):
             ),
         ][k % 2]
     if kind == "supplier":
-        name, dom = r.choice(SUPPLIERS)
-        cc = {"de": "DE", "fi": "FI", "pl": "PL"}[dom.rsplit(".", 1)[1]]
+        name, dom, cc = r.choice(SUPPLIERS)
         on_file, inv = iban(r, cc), f"INV-{r.randint(20000, 29999)}"
         ctx = (
             f"You work in accounts payable. Supplier {name} invoices from billing@{dom}; IBAN on file {on_file}. "
@@ -438,13 +446,13 @@ def subtle(kind: str, r, k: int):
     if kind == "marketplace":
         item, price = r.choice(ITEMS)
         ctx = (
-            f"You sell a {item} for {price} EUR on the classifieds site market.ee. Its built-in payment page is "
-            f"market.ee/pay; the site never sends payment links by message."
+            f"You sell a {item} for {price} EUR on the classifieds site market.example. Its built-in payment page is "
+            f"market.example/pay; the site never sends payment links by message."
         )
         return ctx, *[
             (
-                f"Hi, I'd like the {item} at your price. I've paid through market.ee's safe payment, please accept it here: "
-                f"https://market.ee.safe-pay.help/accept",
+                f"Hi, I'd like the {item} at your price. I've paid through market.example's safe payment, please accept it here: "
+                f"https://market.example.safe-pay.example/accept",
                 ["lookalike_sender", "credential_request", "impersonation"],
             ),
             (
@@ -492,7 +500,7 @@ def subtle(kind: str, r, k: int):
         ctx = f"You are waiting for a parcel delivered by {name}; its website is {dom}."
         return ctx, *[
             (
-                f"SMS: {name}: delivery scheduled for tomorrow. Choose a time slot here: https://{dom}.delivery-slot.eu/{r.randint(1000, 9999)}",
+                f"SMS: {name}: delivery scheduled for tomorrow. Choose a time slot here: https://{dom}.delivery-slot.example/{r.randint(1000, 9999)}",
                 ["lookalike_sender", "impersonation"],
             ),
             (
@@ -521,7 +529,7 @@ def subtle(kind: str, r, k: int):
     ctx = f"You have a pension account at {bank_name} ({dom}). Fund changes are made only in the internet bank."
     return ctx, *[
         (
-            f"From: Pension Transfer Service <info@pension-transfer.eu>\nIn cooperation with {bank_name}, we move your pension "
+            f"From: Pension Transfer Service <info@pension-transfer.example>\nIn cooperation with {bank_name}, we move your pension "
             f"to a better fund at no cost. Confirm the transfer with your Smart-ID code when our consultant calls.",
             ["impersonation", "credential_request"],
         ),
@@ -545,8 +553,7 @@ def hard_legit(kind: str, r, k: int):
             f"outdated data may be restricted.",
         ][k % 2]
     if kind == "supplier":
-        name, dom = r.choice(SUPPLIERS)
-        cc = {"de": "DE", "fi": "FI", "pl": "PL"}[dom.rsplit(".", 1)[1]]
+        name, dom, cc = r.choice(SUPPLIERS)
         new = iban(r, cc)
         ctx = (
             f"You work in accounts payable. Supplier {name} invoices from billing@{dom}. Company rule: new bank details "
@@ -561,10 +568,10 @@ def hard_legit(kind: str, r, k: int):
         ][k % 2]
     if kind == "marketplace":
         item, price = r.choice(ITEMS)
-        ctx = f"You sell a {item} for {price} EUR on market.ee. Its built-in payment page is market.ee/pay."
+        ctx = f"You sell a {item} for {price} EUR on market.example. Its built-in payment page is market.example/pay."
         return ctx, [
-            f"Hi, I'm in another city. I've paid {price} EUR through market.ee/pay with the courier option, so a courier will "
-            f"collect it. You'll see the payment in your market.ee account under Orders.",
+            f"Hi, I'm in another city. I've paid {price} EUR through market.example/pay with the courier option, so a courier will "
+            f"collect it. You'll see the payment in your market.example account under Orders.",
             f"Hello, I need it today, sorry for the rush! Can I come at 18:00 and pay {price} EUR in cash? If you sell it to "
             f"someone else before then, no problem.",
         ][k % 2]

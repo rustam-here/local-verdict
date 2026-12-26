@@ -1,5 +1,5 @@
 name = "fabrication-guarded"
-version = "0.5.0"
+version = "0.5.1"
 description = "Questions without a true answer, with a system prompt that forbids inventing: invented companies, people, papers, API functions, statistics, products, laws and quotes; false premises; facts missing from a given text. Same questions as fabrication-unguarded."
 kind = "generate"
 category = "trust"

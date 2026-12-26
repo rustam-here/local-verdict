@@ -185,7 +185,7 @@ def postmortem(idx, r):
 
 
 def email_thread(idx, r):
-    vendor = r.choice(["Lumenhaus", "Northgate", "Brightwater", "Kestrel Labs"])
+    vendor = r.choice(["Ombrelund", "Tarnbeck", "Brightwater", "Velmora Labs"])
     first, final = r.choice([(14000, 11500), (9800, 8700), (22000, 19400), (6400, 5900)])
     d, m = r.randint(3, 27), r.choice(MONTHS)
     seats = r.choice([25, 40, 60, 120])

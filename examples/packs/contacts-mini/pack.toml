@@ -1,5 +1,5 @@
 name = "contacts-mini"
-version = "0.1.0"
+version = "0.1.1"
 description = "Example pack: extract four contact fields from an email signature. Three tasks, used by tests and as a template. Not used for verdicts."
 kind = "generate"
 category = "examples"

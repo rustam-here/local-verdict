@@ -1,5 +1,5 @@
 name = "extract-docs-text"
-version = "0.3.0"
+version = "0.3.1"
 description = "Extract fields from real files: PDF invoices and bank statements, Excel sales and budget workbooks, PowerPoint review and roadmap decks, Word contracts and meeting minutes. The harness converts each file to text. 8 templates x 5."
 kind = "generate"
 category = "office"

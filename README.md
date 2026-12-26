@@ -99,7 +99,7 @@ these counts cost 7.27 USD (`meta.json` of the snapshot: claude-opus 4.65, gpt-s
 ## Quick start
 
 Requirements: macOS (Apple Silicon) or Linux, Python 3.12, [uv](https://docs.astral.sh/uv/),
-[Ollama](https://ollama.com) running. Node 24 is needed only for TypeScript code tasks and for rebuilding the UI.
+[Ollama](https://ollama.com) running. Node 24 or 26 is needed only for TypeScript code tasks and for rebuilding the UI.
 
 ```bash
 git clone https://github.com/rustam-here/local-verdict && cd local-verdict

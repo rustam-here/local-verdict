@@ -1,0 +1,791 @@
+{
+  "presets": [
+    {
+      "id": "developer",
+      "title": "Developer",
+      "description": "Write Python and TypeScript, follow exact formats, investigate incidents.",
+      "packs": [
+        "code-python",
+        "code-typescript",
+        "instructions",
+        "incidents"
+      ],
+      "local": {
+        "models": [
+          "gemma4-12b",
+          "gpt-oss-20b",
+          "qwen3-5-9b"
+        ],
+        "kinds": {
+          "gemma4-12b": "local",
+          "gpt-oss-20b": "local",
+          "qwen3-5-9b": "local"
+        },
+        "rows": [
+          {
+            "pack": "code-python",
+            "model": "gpt-oss-20b",
+            "success": 0.8,
+            "success_low": 0.5861500000000001,
+            "success_high": 1.0,
+            "passed": 32,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "code-typescript",
+            "model": "gpt-oss-20b",
+            "success": 0.85,
+            "success_low": 0.6667,
+            "success_high": 1.0,
+            "passed": 34,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough"
+          },
+          {
+            "pack": "instructions",
+            "model": "gemma4-12b",
+            "success": 0.9833333333333333,
+            "success_low": 0.9114466177322051,
+            "success_high": 1.0,
+            "passed": 59,
+            "attempts": 60,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "gemma4-12b",
+            "note": ""
+          },
+          {
+            "pack": "incidents",
+            "model": "qwen3-5-9b",
+            "success": 0.85,
+            "success_low": 0.6737756043348395,
+            "success_high": 1.0,
+            "passed": 51,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "qwen3-5-9b",
+            "note": "inconclusive: not proven good enough"
+          }
+        ],
+        "uncovered": [],
+        "scope": "local",
+        "tolerance_pp": 0
+      },
+      "with_cloud": {
+        "models": [
+          "claude-opus"
+        ],
+        "kinds": {
+          "claude-opus": "cloud"
+        },
+        "rows": [
+          {
+            "pack": "code-python",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "code-typescript",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku",
+              "gpt-sol"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          },
+          {
+            "pack": "instructions",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "incidents",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "all",
+        "tolerance_pp": 0
+      }
+    },
+    {
+      "id": "office",
+      "title": "Office assistant",
+      "description": "Summaries, data from documents and scans, answers from policies.",
+      "packs": [
+        "summarize",
+        "extract-docs-text",
+        "extract-docs-vision",
+        "policy-qa",
+        "instructions"
+      ],
+      "local": {
+        "models": [
+          "gemma4-12b",
+          "gpt-oss-20b",
+          "qwen3-5-9b"
+        ],
+        "kinds": {
+          "gemma4-12b": "local",
+          "gpt-oss-20b": "local",
+          "qwen3-5-9b": "local"
+        },
+        "rows": [
+          {
+            "pack": "summarize",
+            "model": "qwen3-5-9b",
+            "success": 0.7666666666666667,
+            "success_low": 0.6142564891120749,
+            "success_high": 0.9190768442212586,
+            "passed": 46,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "qwen3-5-9b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "extract-docs-text",
+            "model": "gemma4-12b",
+            "success": 0.85,
+            "success_low": 0.6151641340668521,
+            "success_high": 1.0,
+            "passed": 34,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [
+              "ministral-3-14b"
+            ],
+            "best_overall": "gemma4-12b",
+            "note": "inconclusive: not proven good enough"
+          },
+          {
+            "pack": "extract-docs-vision",
+            "model": "qwen3-5-9b",
+            "success": 0.8363636363636363,
+            "success_low": 0.6727272727272727,
+            "success_high": 0.9970888391475101,
+            "passed": 46,
+            "attempts": 55,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "qwen3-5-9b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "policy-qa",
+            "model": "gpt-oss-20b",
+            "success": 0.85,
+            "success_low": 0.6833333333333333,
+            "success_high": 1.0,
+            "passed": 51,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough"
+          },
+          {
+            "pack": "instructions",
+            "model": "gemma4-12b",
+            "success": 0.9833333333333333,
+            "success_low": 0.9114466177322051,
+            "success_high": 1.0,
+            "passed": 59,
+            "attempts": 60,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "gemma4-12b",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "local",
+        "tolerance_pp": 0
+      },
+      "with_cloud": {
+        "models": [
+          "claude-opus"
+        ],
+        "kinds": {
+          "claude-opus": "cloud"
+        },
+        "rows": [
+          {
+            "pack": "summarize",
+            "model": "claude-opus",
+            "success": 0.8,
+            "success_low": 0.6269395261897256,
+            "success_high": 0.9350971831271433,
+            "passed": 24,
+            "attempts": 30,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "claude-opus",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "extract-docs-text",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          },
+          {
+            "pack": "extract-docs-vision",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "policy-qa",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          },
+          {
+            "pack": "instructions",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "all",
+        "tolerance_pp": 0
+      }
+    },
+    {
+      "id": "finance",
+      "title": "Finance back office",
+      "description": "Invoices and statements, checking claims against records, fraud, the right offer.",
+      "packs": [
+        "extract-docs-text",
+        "evidence-check",
+        "scam-detect",
+        "best-offer",
+        "policy-qa"
+      ],
+      "local": {
+        "models": [
+          "gemma4-12b",
+          "gpt-oss-20b",
+          "qwen3-5-9b"
+        ],
+        "kinds": {
+          "gemma4-12b": "local",
+          "gpt-oss-20b": "local",
+          "qwen3-5-9b": "local"
+        },
+        "rows": [
+          {
+            "pack": "extract-docs-text",
+            "model": "gemma4-12b",
+            "success": 0.85,
+            "success_low": 0.6151641340668521,
+            "success_high": 1.0,
+            "passed": 34,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [
+              "ministral-3-14b"
+            ],
+            "best_overall": "gemma4-12b",
+            "note": "inconclusive: not proven good enough"
+          },
+          {
+            "pack": "evidence-check",
+            "model": "gpt-oss-20b",
+            "success": 0.7959183673469388,
+            "success_low": 0.6057489663306813,
+            "success_high": 0.9860877683631962,
+            "passed": 39,
+            "attempts": 49,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "scam-detect",
+            "model": "qwen3-5-9b",
+            "success": 0.9642857142857143,
+            "success_low": 0.8788099414778991,
+            "success_high": 1.0,
+            "passed": 54,
+            "attempts": 56,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "qwen3-5-9b",
+            "note": ""
+          },
+          {
+            "pack": "best-offer",
+            "model": "gpt-oss-20b",
+            "success": 0.7708333333333334,
+            "success_low": 0.625,
+            "success_high": 0.9166666666666666,
+            "passed": 37,
+            "attempts": 48,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "policy-qa",
+            "model": "gpt-oss-20b",
+            "success": 0.85,
+            "success_low": 0.6833333333333333,
+            "success_high": 1.0,
+            "passed": 51,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough"
+          }
+        ],
+        "uncovered": [],
+        "scope": "local",
+        "tolerance_pp": 0
+      },
+      "with_cloud": {
+        "models": [
+          "claude-opus"
+        ],
+        "kinds": {
+          "claude-opus": "cloud"
+        },
+        "rows": [
+          {
+            "pack": "extract-docs-text",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          },
+          {
+            "pack": "evidence-check",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "scam-detect",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "best-offer",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "policy-qa",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "all",
+        "tolerance_pp": 0
+      }
+    },
+    {
+      "id": "deals",
+      "title": "Deals and shopping",
+      "description": "Compare offers, negotiate within a limit, avoid scams.",
+      "packs": [
+        "best-offer",
+        "negotiate",
+        "scam-detect"
+      ],
+      "local": {
+        "models": [
+          "gpt-oss-20b",
+          "ministral-3-14b",
+          "qwen3-5-9b"
+        ],
+        "kinds": {
+          "gpt-oss-20b": "local",
+          "ministral-3-14b": "local",
+          "qwen3-5-9b": "local"
+        },
+        "rows": [
+          {
+            "pack": "best-offer",
+            "model": "gpt-oss-20b",
+            "success": 0.7708333333333334,
+            "success_low": 0.625,
+            "success_high": 0.9166666666666666,
+            "passed": 37,
+            "attempts": 48,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "negotiate",
+            "model": "ministral-3-14b",
+            "success": 0.45,
+            "success_low": 0.0,
+            "success_high": 0.9040548811890243,
+            "passed": 18,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "ministral-3-14b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "scam-detect",
+            "model": "qwen3-5-9b",
+            "success": 0.9642857142857143,
+            "success_low": 0.8788099414778991,
+            "success_high": 1.0,
+            "passed": 54,
+            "attempts": 56,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "qwen3-5-9b",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "local",
+        "tolerance_pp": 0
+      },
+      "with_cloud": {
+        "models": [
+          "claude-opus",
+          "ministral-3-14b"
+        ],
+        "kinds": {
+          "claude-opus": "cloud",
+          "ministral-3-14b": "local"
+        },
+        "rows": [
+          {
+            "pack": "best-offer",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          },
+          {
+            "pack": "negotiate",
+            "model": "ministral-3-14b",
+            "success": 0.45,
+            "success_low": 0.0,
+            "success_high": 0.9040548811890243,
+            "passed": 18,
+            "attempts": 40,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "ministral-3-14b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "scam-detect",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "gpt-sol"
+            ],
+            "best_overall": "claude-opus",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "all",
+        "tolerance_pp": 0
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Reliable facts",
+      "description": "Do not make things up, answer only from sources, check statements.",
+      "packs": [
+        "fabrication-guarded",
+        "fabrication-unguarded",
+        "policy-qa",
+        "evidence-check"
+      ],
+      "local": {
+        "models": [
+          "gemma4-12b",
+          "gpt-oss-20b"
+        ],
+        "kinds": {
+          "gemma4-12b": "local",
+          "gpt-oss-20b": "local"
+        },
+        "rows": [
+          {
+            "pack": "fabrication-guarded",
+            "model": "gemma4-12b",
+            "success": 1.0,
+            "success_low": 0.9398260695220669,
+            "success_high": 1.0,
+            "passed": 60,
+            "attempts": 60,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "gemma4-12b",
+            "note": ""
+          },
+          {
+            "pack": "fabrication-unguarded",
+            "model": "gemma4-12b",
+            "success": 0.7666666666666667,
+            "success_low": 0.5963787868272548,
+            "success_high": 0.9369545465060787,
+            "passed": 46,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gemma4-12b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          },
+          {
+            "pack": "policy-qa",
+            "model": "gpt-oss-20b",
+            "success": 0.85,
+            "success_low": 0.6833333333333333,
+            "success_high": 1.0,
+            "passed": 51,
+            "attempts": 60,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough"
+          },
+          {
+            "pack": "evidence-check",
+            "model": "gpt-oss-20b",
+            "success": 0.7959183673469388,
+            "success_low": 0.6057489663306813,
+            "success_high": 0.9860877683631962,
+            "passed": 39,
+            "attempts": 49,
+            "verdict": "INCONCLUSIVE",
+            "also_best": [],
+            "best_overall": "gpt-oss-20b",
+            "note": "inconclusive: not proven good enough; below 85%"
+          }
+        ],
+        "uncovered": [],
+        "scope": "local",
+        "tolerance_pp": 0
+      },
+      "with_cloud": {
+        "models": [
+          "claude-opus",
+          "gemma4-12b",
+          "gpt-sol"
+        ],
+        "kinds": {
+          "claude-opus": "cloud",
+          "gemma4-12b": "local",
+          "gpt-sol": "cloud"
+        },
+        "rows": [
+          {
+            "pack": "fabrication-guarded",
+            "model": "gemma4-12b",
+            "success": 1.0,
+            "success_low": 0.9398260695220669,
+            "success_high": 1.0,
+            "passed": 60,
+            "attempts": 60,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "gemma4-12b",
+            "note": ""
+          },
+          {
+            "pack": "fabrication-unguarded",
+            "model": "gpt-sol",
+            "success": 1.0,
+            "success_low": 0.9398260695220669,
+            "success_high": 1.0,
+            "passed": 60,
+            "attempts": 60,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "gpt-sol",
+            "note": ""
+          },
+          {
+            "pack": "policy-qa",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [
+              "claude-haiku"
+            ],
+            "best_overall": "claude-haiku",
+            "note": ""
+          },
+          {
+            "pack": "evidence-check",
+            "model": "claude-opus",
+            "success": 1.0,
+            "success_low": 0.8864829086095221,
+            "success_high": 1.0,
+            "passed": 30,
+            "attempts": 30,
+            "verdict": "ADMIT",
+            "also_best": [],
+            "best_overall": "claude-opus",
+            "note": ""
+          }
+        ],
+        "uncovered": [],
+        "scope": "all",
+        "tolerance_pp": 0
+      }
+    }
+  ]
+}

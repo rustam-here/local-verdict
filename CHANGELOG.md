@@ -4,8 +4,12 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+### Added
+- `results/updates.json`: what changed in the results, newest first, shown on the project page; an Updates section in the README
+
 ### Changed
-- Packs `extract-docs-*`, `fabrication-*`, `negotiate`, `scam-detect`, `summarize`, example `contacts-mini`: some invented company names matched real ones and are replaced; domains in `scam-detect` use the reserved `.example` ending. Task logic and answers are otherwise the same, but the pack fingerprints change: `results/2026-12-10` was measured on the previous versions
+- Packs `extract-docs-*`, `fabrication-*`, `negotiate`, `scam-detect`, `summarize`, example `contacts-mini`: some invented company names matched real ones and are replaced; domains in `scam-detect` use the reserved `.example` ending, and its prompt says that this ending is not a warning sign. Task logic and answers are otherwise the same, but the pack fingerprints change: `results/2026-12-10` was measured on the previous versions
+- Results: the changed packs re-run on all ten models, snapshot `results/2026-12-28`; README table and screenshots updated
 - TypeScript code tasks also run on Node 26, which dropped `--experimental-transform-types`; there, answers that use `enum`, `namespace` or parameter properties are marked `infra`, not counted as model failures. CI uses Node 26
 - README: a short "What it found" summary under the introduction (which types of work a local model can take on this machine, which are close, which not yet); results and known limitations moved up, before how it works; an Author section
 - CI runs on Linux only: the macOS job often waited for a runner and was cancelled, which turned the badge red; the macOS sandbox path is tested on a Mac locally

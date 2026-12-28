@@ -1,5 +1,5 @@
 name = "extract-docs-vision"
-version = "0.3.0"
+version = "0.3.1"
 description = "The same files as extract-docs-text shown as page images, plus image-only documents: scanned delivery notes, bar charts, dashboard screenshots. Only for models with vision. 11 templates x 5."
 kind = "generate"
 category = "office"

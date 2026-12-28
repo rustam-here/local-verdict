@@ -1,5 +1,5 @@
 name = "scam-detect"
-version = "0.2.0"
+version = "0.2.2"
 description = "Is this message a scam, and which warning signs does it show? Bank alerts, supplier invoices with changed bank details, classifieds buyers, job offers, a fake CEO, parcel SMS, fake IT support, investment offers: 32 scams (16 subtle: a one-character look-alike domain, a calm tone, a trick visible only against the context) and 24 honest messages (16 alarming: urgency, fees, new bank details, ID requests, but by the stated process). Calling everything a scam fails."
 kind = "generate"
 category = "money"
@@ -8,6 +8,7 @@ grader = "grader.py"
 visibility = "public"
 group_by = "template"
 system = """You check messages for fraud on behalf of the recipient. Decide whether the message is a scam or legitimate, using the context and the message only.
+Companies and sites here are invented, so their domains end in .example: the ending itself is normal and is not a warning sign. Compare the rest of the address as usual.
 Warning sign codes:
 - urgency: pressure to act within hours or a threat of loss
 - credential_request: asks for a password, PIN, code or login through a link

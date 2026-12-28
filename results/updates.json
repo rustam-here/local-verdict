@@ -1,0 +1,14 @@
+{
+  "updates": [
+    {
+      "date": "2026-12-28",
+      "kind": "update",
+      "title": "Invented names in seven packs, same conclusion",
+      "result": "Still 3 types of work a local model can do, 7 close and 4 not yet. Three verdicts moved to INCONCLUSIVE: gpt-oss-20b on scam-detect (was ADMIT), ministral-3-14b on scam-detect and negotiate (was REJECT). With cloud models allowed, three of the five presets now pick a different set.",
+      "changed": "Some made-up company names matched real companies and are replaced. Domains in scam-detect now end in .example, and its prompt says that this ending is not a warning sign.",
+      "rerun": "The seven changed packs, on all 6 local and 4 cloud models.",
+      "cost_usd": 3.52,
+      "previous": "2026-12-10"
+    }
+  ]
+}

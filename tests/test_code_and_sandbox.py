@@ -73,3 +73,17 @@ def test_sandbox_blocks_network_and_writes_outside(tmp_path):
     )
     out = sandbox.run({"a.py": code}, [sys.executable, "-I", "a.py"], timeout_s=15)
     assert out.stdout.split() == ["no-net", "no-write"] and not probe.exists()
+
+
+@pytest.mark.skipif(not _node_ok(), reason="Node 22.7+ not installed")
+def test_typescript_syntax_that_needs_transform():
+    import importlib
+
+    code = importlib.import_module("local_verdict.graders.code")
+    with_enum = "enum Zero { V = 0 }\n" + TS_OK
+    out = run_tests(with_enum, "typescript", "add", CASES)
+    if code.node_transforms():
+        assert out.get("passed") == 3, out
+    else:  # Node 26+ only strips types: a limit of this machine, never the model's failure
+        assert out["error"] == "sandbox_error", out
+    assert run_tests("export function add(a: number {", "typescript", "add", CASES)["error"] == "syntax_error"

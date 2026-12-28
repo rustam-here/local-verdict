@@ -23,10 +23,10 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.0   # this project publishes exact tags only, no moving v10
         with:
           python-version: "3.12"
-      # TypeScript code tasks run on Node directly (--experimental-transform-types, Node 22.7+)
+      # TypeScript code tasks run on Node directly (Node 22.7+; from 26 it only strips types)
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
       - run: uv sync --frozen
       - run: uv run ruff check src tests packs generators
       - run: uv run ruff format --check src tests packs generators
@@ -47,10 +47,10 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
           # newer setup-node caches the package manager from package.json by itself; Yarn appears only after corepack
           package-manager-cache: false
-      - run: corepack enable
+      - run: npm install -g corepack && corepack enable   # Node no longer ships corepack since 25
       - run: yarn install --immutable
       - run: yarn build
       # the built UI ships inside the Python package: it must match the sources

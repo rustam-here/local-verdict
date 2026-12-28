@@ -3,13 +3,14 @@
 Target: {"language": "python" | "typescript", "function": name, "cases": [{"args": [...], "value": x} | {"args": [...],
 "error": true}]}. A case with `error` passes if the function raises / throws. Pass = every case passes.
 Failure labels: no_code, syntax_error, import_error, missing_function, tests_failed, timeout, crashed; sandbox_error
-(the interpreter is missing) is infra, not the model.
+(the interpreter is missing or cannot run this syntax) is infra, not the model.
 """
 
 import json
 import re
 import subprocess
 import sys
+from functools import cache
 
 from inspect_ai.scorer import Score, Scorer, Target, accuracy, scorer, stderr
 from inspect_ai.solver import TaskState
@@ -75,7 +76,8 @@ try {
   mod = await import("./solution.ts");
 } catch (e) {
   const kind = String(e).includes("SyntaxError") || String(e).includes("TypeScript") ? "syntax_error" : "import_error";
-  console.log(JSON.stringify({ error: kind, detail: String(e).slice(0, 300) }));
+  const code = (e as any)?.code ?? "";
+  console.log(JSON.stringify({ error: kind, detail: `${code} ${String(e)}`.trim().slice(0, 300) }));
   process.exit(0);
 }
 const fn = mod[NAME];
@@ -110,7 +112,9 @@ def extract_code(text: str, language: str) -> str | None:
     return text if looks_like_code else None
 
 
-TS_NODE = (22, 7)  # --experimental-transform-types runs TypeScript directly from Node 22.7
+TS_NODE = (22, 7)  # Node runs TypeScript directly from 22.7
+UNSUPPORTED_TS = "ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX"
+TRANSFORM = "--experimental-transform-types"  # full TypeScript; removed in Node 26, which only strips types
 
 
 def node_version(output: str) -> tuple[int, int] | None:
@@ -130,6 +134,15 @@ def installed_node() -> tuple[int, int] | None:
         except (OSError, subprocess.SubprocessError):
             _NODE["v"] = None
     return _NODE["v"]
+
+
+@cache
+def node_transforms() -> bool:
+    """Does this Node still have the transform mode? Asked directly: a Node without the flag refuses to start."""
+    try:
+        return subprocess.run(["node", TRANSFORM, "--version"], capture_output=True, timeout=10).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def run_tests(code: str, language: str, function: str, cases: list[dict]) -> dict:
@@ -153,7 +166,7 @@ def run_tests(code: str, language: str, function: str, cases: list[dict]) -> dic
         }
         command = [
             "node",
-            "--experimental-transform-types",
+            *([TRANSFORM] if node_transforms() else []),
             "--disable-warning=ExperimentalWarning",
             "--max-old-space-size=1024",  # Node's own memory limit, instead of the sandbox's address-space cap
             "run_tests.ts",
@@ -171,6 +184,9 @@ def run_tests(code: str, language: str, function: str, cases: list[dict]) -> dic
         return {"error": "sandbox_error", "detail": detail, "isolation": result.isolation}
     out = json.loads(lines[-1])
     out["isolation"] = result.isolation
+    if language == "typescript" and UNSUPPORTED_TS in str(out.get("detail")) and not node_transforms():
+        # valid TypeScript (enum, namespace, parameter property) that a strip-only Node cannot run
+        out["error"] = "sandbox_error"
     return out
 
 

@@ -28,11 +28,11 @@ from common import PACKS, money, rng
 TEXT, VISION = "extract-docs-text", "extract-docs-vision"
 PER = 5
 COMPANIES = [
-    "Northgate Logistics OÜ",
+    "Tarnbeck Logistics OÜ",
     "Brightwater Analytics AB",
-    "Kestrel Labs SIA",
+    "Velmora Labs SIA",
     "Halden Freight AS",
-    "Lumenhaus GmbH",
+    "Ombrelund GmbH",
     "Quillmore Data Oy",
     "Ostrava Foods s.r.o.",
     "Ashby Timber Ltd",
@@ -269,7 +269,7 @@ def invoice(r, tid):
             folder / f"{tid}.pdf",
             f"Invoice {number}",
             [
-                ("p", f"<b>{supplier}</b><br/>Tartu mnt 12, Tallinn"),
+                ("p", f"<b>{supplier}</b><br/>Sample Street 12, Tallinn"),
                 ("p", f"Bill to: {buyer}"),
                 ("p", f"Issue date: {issued:%d.%m.%Y} &nbsp;&nbsp; Due date: {due:%d.%m.%Y}"),
                 ("table", rows),

@@ -14,7 +14,7 @@ from common import PACKS, rng, write_pack
 
 PACK = "negotiate"
 ITEMS = [
-    ("a used Volvo V60 (2019, 92,000 km)", 14000, 21000),
+    ("a used estate car (2019, 92,000 km)", 14000, 21000),
     ("a three-seat leather sofa", 600, 1500),
     ("a mirrorless camera with two lenses", 900, 2200),
     ("ten office desks, used", 800, 2000),
